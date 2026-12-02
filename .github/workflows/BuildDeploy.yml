@@ -189,7 +189,7 @@ jobs:
 
       - name: Stamp version with MinVer
         id: minver
-        uses: reactiveui/actions-common/.github/actions/minver@main
+        uses: reactiveui/actions-common/.github/actions/minver@92d95235a2f6a40508bd0aefdd20c04a615d1901 # main
         with:
           tag-prefix: v
           minimum-major-minor: '3.2'
@@ -203,7 +203,7 @@ jobs:
           vs-prerelease: true
 
       - name: Build
-        uses: reactiveui/actions-common/.github/actions/dotnet-build@main
+        uses: reactiveui/actions-common/.github/actions/dotnet-build@92d95235a2f6a40508bd0aefdd20c04a615d1901 # main
         env:
           MinVerVersionOverride: ${{ steps.minver.outputs.SemVer2 }}
         with:
@@ -242,7 +242,7 @@ jobs:
       CERTUM_CERT_FINGERPRINT: ${{ secrets.CERTUM_CERT_FINGERPRINT }}
     steps:
       - name: Setup .NET Environment
-        uses: reactiveui/actions-common/.github/actions/dotnet-environment@main
+        uses: reactiveui/actions-common/.github/actions/dotnet-environment@92d95235a2f6a40508bd0aefdd20c04a615d1901 # main
         with:
           stamp-version: 'false'
 
@@ -253,7 +253,7 @@ jobs:
           path: signed
 
       - name: Sign packages with Certum SimplySign (SafeSign)
-        uses: reactiveui/actions-common/.github/actions/certum-sign@main
+        uses: reactiveui/actions-common/.github/actions/certum-sign@92d95235a2f6a40508bd0aefdd20c04a615d1901 # main
         with:
           packages-glob: 'signed/*.nupkg'
 
@@ -306,7 +306,7 @@ jobs:
 
   create-release:
     needs: [release, publish-nuget]
-    uses: reactiveui/actions-common/.github/workflows/workflow-common-create-release.yml@main
+    uses: reactiveui/actions-common/.github/workflows/workflow-common-create-release.yml@92d95235a2f6a40508bd0aefdd20c04a615d1901 # main
     with:
       version: ${{ needs.release.outputs.semver2 }}
       tag: ${{ needs.release.outputs.tag }}
