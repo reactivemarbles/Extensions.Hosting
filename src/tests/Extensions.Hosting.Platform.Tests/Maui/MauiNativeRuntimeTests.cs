@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -283,6 +284,7 @@ public class MauiNativeRuntimeTests
             }
 
             /// <inheritdoc />
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool DispatchDelayed(TimeSpan delay, Action action) =>
                 Dispatch(action);
 

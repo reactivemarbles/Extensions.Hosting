@@ -4,6 +4,7 @@
 
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using ReactiveMarbles.Extensions.Hosting.Plugins.Internals;
 using PluginAssemblyDependencyResolver = ReactiveMarbles.Extensions.Hosting.Plugins.Internals.AssemblyDependencyResolver;
 using PluginAssemblyLoadContext = ReactiveMarbles.Extensions.Hosting.Plugins.Internals.AssemblyLoadContext;
@@ -137,9 +138,7 @@ public class AssemblyLoadingTests
     [Test]
     public async Task AssemblyLoadContext_Default_ExposesNameAndAssemblies()
     {
-        var context = PluginAssemblyLoadContext.Default;
-
-        await Assert.That(context.Name).IsEqualTo("default");
+        await Assert.That(PluginAssemblyLoadContext.Default.Name).IsEqualTo("default");
         await Assert.That(TestEnumerable.ContainsAny(PluginAssemblyLoadContext.Assemblies)).IsTrue();
     }
 
@@ -163,7 +162,7 @@ public class AssemblyLoadingTests
     {
         var context = new PluginAssemblyLoadContext("test");
 
-        Assembly? assembly = context.LoadFromAssemblyName(new("Missing.Assembly"));
+        var assembly = context.LoadFromAssemblyName(new("Missing.Assembly"));
 
         await Assert.That(assembly).IsNull();
     }
@@ -222,9 +221,7 @@ public class AssemblyLoadingTests
     [Test]
     public async Task TryGetAssembly_WithMissingAssembly_ReturnsFalse()
     {
-        var context = PluginAssemblyLoadContext.Default;
-
-        var result = context.TryGetAssembly(new("Missing.Plugin.Assembly"), out var assembly);
+        var result = PluginAssemblyLoadContext.Default.TryGetAssembly(new("Missing.Plugin.Assembly"), out var assembly);
 
         await Assert.That(result).IsFalse();
         await Assert.That(assembly).IsNull();
@@ -338,11 +335,13 @@ public class AssemblyLoadingTests
         /// <summary>Calls the protected native load-from-path helper.</summary>
         /// <param name="path">The native library path.</param>
         /// <returns>The native library handle.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static IntPtr LoadNativeFromPath(string path) => LoadUnmanagedDllFromPath(path);
 
         /// <summary>Calls the protected native load-by-name helper.</summary>
         /// <param name="name">The native library name.</param>
         /// <returns>The native library handle.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IntPtr LoadNativeByName(string name) => LoadUnmanagedDll(name);
 
         /// <inheritdoc />

@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -231,6 +232,7 @@ public static class Program
     private sealed class NormalEarlierWorkerPlugin(List<string> configuredPlugins) : NormalPlugins.IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add("normal-earlier");
     }
@@ -241,6 +243,7 @@ public static class Program
     private sealed class NormalLaterWorkerPlugin(List<string> configuredPlugins) : NormalPlugins.IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add("normal-later");
     }
@@ -251,6 +254,7 @@ public static class Program
     private sealed class ReactiveEarlierWorkerPlugin(List<string> configuredPlugins) : ReactivePlugins.IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add("reactive-earlier");
     }
@@ -261,6 +265,7 @@ public static class Program
     private sealed class ReactiveLaterWorkerPlugin(List<string> configuredPlugins) : ReactivePlugins.IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add("reactive-later");
     }

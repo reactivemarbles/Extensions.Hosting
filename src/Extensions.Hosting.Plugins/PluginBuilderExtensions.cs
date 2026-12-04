@@ -4,6 +4,7 @@
 
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 
 #if REACTIVE_SHIM
 namespace ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
@@ -23,11 +24,11 @@ public static class PluginBuilderExtensions
     extension(IPluginBuilder pluginBuilder)
     {
         /// <summary>Adds one or more directories to the plugin and framework scan paths for the specified plugin builder.</summary>
-        /// <remarks>Each directory specified is added to both the framework and plugin directory collections of
-        /// the plugin builder. Duplicate or non-existent directories are not checked by this method.</remarks>
         /// <param name="directories">An array of directory paths to add to the scan paths. Each path is normalized to its full path before being
         /// added.</param>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="directories"/> is null.</exception>
+        /// <remarks>Each directory specified is added to both the framework and plugin directory collections of
+        /// the plugin builder. Duplicate or non-existent directories are not checked by this method.</remarks>
         public void AddScanDirectories(params string[] directories)
         {
             _ = directories ?? throw new ArgumentNullException(nameof(directories));
@@ -55,12 +56,12 @@ public static class PluginBuilderExtensions
         }
 
         /// <summary>Excludes plugins from discovery by specifying one or more glob patterns.</summary>
-        /// <remarks>Use this method to prevent specific plugins from being loaded by matching their names against
-        /// the provided glob patterns. This is useful for filtering out plugins that should not be included in the
-        /// application.</remarks>
         /// <param name="pluginGlobs">An array of glob patterns that identify plugins to exclude. Each pattern is applied to plugin names during
         /// discovery.</param>
         /// <exception cref="ArgumentNullException">Thrown if pluginGlobs is null.</exception>
+        /// <remarks>Use this method to prevent specific plugins from being loaded by matching their names against
+        /// the provided glob patterns. This is useful for filtering out plugins that should not be included in the
+        /// application.</remarks>
         public void ExcludePlugins(params string[] pluginGlobs)
         {
             _ = pluginGlobs ?? throw new ArgumentNullException(nameof(pluginGlobs));
@@ -72,12 +73,12 @@ public static class PluginBuilderExtensions
         }
 
         /// <summary>Includes the specified framework glob patterns in the plugin builder's framework matcher, allowing only matching frameworks to be considered during plugin resolution.</summary>
-        /// <remarks>Use this method to restrict plugin resolution to specific frameworks by providing one or more
-        /// glob patterns. This is useful when targeting a subset of supported frameworks in multi-targeted plugin
-        /// scenarios.</remarks>
         /// <param name="frameworkGlobs">An array of glob patterns that specify which frameworks to include. Each pattern is added to the framework
         /// matcher as an inclusion rule.</param>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="frameworkGlobs"/> is <see langword="null"/>.</exception>
+        /// <remarks>Use this method to restrict plugin resolution to specific frameworks by providing one or more
+        /// glob patterns. This is useful when targeting a subset of supported frameworks in multi-targeted plugin
+        /// scenarios.</remarks>
         public void IncludeFrameworks(params string[] frameworkGlobs)
         {
             _ = frameworkGlobs ?? throw new ArgumentNullException(nameof(frameworkGlobs));
@@ -89,10 +90,10 @@ public static class PluginBuilderExtensions
         }
 
         /// <summary>Adds one or more plugin glob patterns to the plugin builder's include list.</summary>
-        /// <remarks>Each glob pattern in <paramref name="pluginGlobs"/> is added to the plugin builder's include
-        /// matcher. This method can be called multiple times to add additional patterns.</remarks>
         /// <param name="pluginGlobs">An array of glob patterns specifying which plugins to include. Cannot be null.</param>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="pluginGlobs"/> is null.</exception>
+        /// <remarks>Each glob pattern in <paramref name="pluginGlobs"/> is added to the plugin builder's include
+        /// matcher. This method can be called multiple times to add additional patterns.</remarks>
         public void IncludePlugins(params string[] pluginGlobs)
         {
             _ = pluginGlobs ?? throw new ArgumentNullException(nameof(pluginGlobs));
@@ -105,6 +106,7 @@ public static class PluginBuilderExtensions
 
         /// <summary>Configures the plugin builder to require at least one plugin.</summary>
         /// <exception cref="ArgumentNullException">Thrown if pluginBuilder is null.</exception>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void RequirePlugins() => pluginBuilder.RequirePlugins(failIfNone: true);
 
         /// <summary>Configures whether the plugin builder requires at least one plugin.</summary>

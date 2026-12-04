@@ -68,7 +68,7 @@ public sealed class WpfBuilderCoverageTests
         using var host = builder.Build();
         var registeredContext = host.Services.GetRequiredService<IWpfContext>();
 
-        Dispatcher? dispatcherBeforeApplication = registeredContext.Dispatcher;
+        var dispatcherBeforeApplication = registeredContext.Dispatcher;
 
         var shutdownSkipped = await RunOnDispatcherThreadAsync(async static dispatcher =>
         {
@@ -211,6 +211,7 @@ public sealed class WpfBuilderCoverageTests
     /// <param name="application">The application to return.</param>
     /// <param name="tracker">The factory invocation tracker.</param>
     /// <returns>The application instance.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when dependency injection resolves a different application marker.</exception>
     private static TApplication CreateFactoryApplication<TApplication>(
         IServiceProvider serviceProvider,
         FactoryDependency dependency,
@@ -272,8 +273,7 @@ public sealed class WpfBuilderCoverageTests
         var completion = new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread = new Thread(() =>
         {
-            var dispatcher = Dispatcher.CurrentDispatcher;
-            var operationTask = ObserveDispatcherOperationAsync(operation, dispatcher, completion);
+            var operationTask = ObserveDispatcherOperationAsync(operation, Dispatcher.CurrentDispatcher, completion);
             _ = operationTask.ContinueWith(
                 static (task, state) =>
                 {

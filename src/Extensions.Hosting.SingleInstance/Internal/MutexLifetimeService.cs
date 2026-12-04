@@ -11,13 +11,13 @@ using Microsoft.Extensions.Logging;
 namespace ReactiveMarbles.Extensions.Hosting.AppServices.Internal;
 
 /// <summary>Provides an IHostedService implementation that ensures only a single instance of the application runs by acquiring a named mutex at startup.</summary>
-/// <remarks>If another instance of the application is already running and holds the mutex, this service will stop
-/// the current application during startup. This helps prevent multiple instances from running concurrently in
-/// environments where only one instance should be active.</remarks>
 /// <param name="logger">The logger used to record diagnostic and operational information.</param>
 /// <param name="hostEnvironment">The host environment information for the current application instance.</param>
 /// <param name="hostApplicationLifetime">The application lifetime control used to manage startup and shutdown events.</param>
 /// <param name="mutexBuilder">The mutex builder that provides configuration for creating and identifying the application mutex.</param>
+/// <remarks>If another instance of the application is already running and holds the mutex, this service will stop
+/// the current application during startup. This helps prevent multiple instances from running concurrently in
+/// environments where only one instance should be active.</remarks>
 internal sealed class MutexLifetimeService(
     ILogger<MutexLifetimeService> logger,
     IHostEnvironment hostEnvironment,
@@ -48,11 +48,11 @@ internal sealed class MutexLifetimeService(
     private ResourceMutex? _resourceMutex;
 
     /// <summary>Initializes the resource mutex and starts the application asynchronously, handling scenarios where another instance may already be running.</summary>
+    /// <param name="cancellationToken">A cancellation token that can be used to cancel the start operation before it completes.</param>
+    /// <returns>A task that represents the asynchronous start operation. The task is completed when initialization is finished.</returns>
     /// <remarks>If another instance of the application is already running, the method invokes the configured
     /// callback for non-primary instances and initiates application shutdown. This method should be called during
     /// application startup to ensure proper resource locking and instance management.</remarks>
-    /// <param name="cancellationToken">A cancellation token that can be used to cancel the start operation before it completes.</param>
-    /// <returns>A task that represents the asynchronous start operation. The task is completed when initialization is finished.</returns>
     public Task StartAsync(CancellationToken cancellationToken)
     {
         _resourceMutex = ResourceMutex.Create(_logger, _mutexBuilder.MutexId, _hostEnvironment.ApplicationName, _mutexBuilder.IsGlobal);

@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -26,9 +27,10 @@ public static class HostBuilderExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures logging for the host builder using settings from the application's configuration.</summary>
+        /// <returns>The same host builder instance, enabling method chaining.</returns>
         /// <remarks>This method adds logging configuration from the "Logging" section of the application's
         /// configuration and enables both console and debug logging providers.</remarks>
-        /// <returns>The same host builder instance, enabling method chaining.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal IHostBuilder ConfigureLogging() =>
             hostBuilder.ConfigureLogging(static (hostContext, configLogging) =>
                 configLogging
@@ -37,11 +39,12 @@ public static class HostBuilderExtensions
                     .AddDebug());
 
         /// <summary>Configures the host and application settings for the host builder using JSON files, environment variables, and command-line arguments.</summary>
+        /// <param name="args">An array of command-line arguments that can influence the configuration of the application.</param>
+        /// <returns>The configured host builder instance, allowing for further configuration or execution.</returns>
         /// <remarks>This method sets the base path for configuration files to the current directory and
         /// supports optional JSON files for both host and application settings based on the hosting
         /// environment.</remarks>
-        /// <param name="args">An array of command-line arguments that can influence the configuration of the application.</param>
-        /// <returns>The configured host builder instance, allowing for further configuration or execution.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal IHostBuilder ConfigureConfiguration(string[] args) =>
             hostBuilder.ConfigureHostConfiguration(configHost =>
                 configHost.SetBasePath(Directory.GetCurrentDirectory())

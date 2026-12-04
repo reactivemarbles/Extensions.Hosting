@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging.Abstractions;
 using ReactiveMarbles.Extensions.Hosting.Plugins;
@@ -203,15 +204,19 @@ public class HostedServiceBaseTests
         public CancellationToken ApplicationStopped => _stopped.Token;
 
         /// <summary>Triggers the started token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStarted() => _started.Cancel();
 
         /// <summary>Triggers the stopping token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStopping() => _stopping.Cancel();
 
         /// <summary>Triggers the stopped token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStopped() => _stopped.Cancel();
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void StopApplication() => TriggerStopping();
 
         /// <inheritdoc />

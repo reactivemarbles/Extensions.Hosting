@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Hosting;
 #if DEBUG
 using Microsoft.Extensions.Logging;
@@ -56,5 +57,6 @@ public static class MauiProgram
 
     /// <summary>Creates the maui app.</summary>
     /// <returns>A MauiApp.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static MauiApp GetMauiApp() => HostApp.Services.GetRequiredService<MauiApp>();
 }

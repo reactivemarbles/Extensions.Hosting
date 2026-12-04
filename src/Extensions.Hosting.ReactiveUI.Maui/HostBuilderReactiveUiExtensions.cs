@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Hosting;
 #if REACTIVE_SHIM
 using ReactiveUI.Reactive.Builder;
@@ -28,11 +29,11 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHost host)
     {
         /// <summary>Configures the dependency resolver for the specified host and invokes a custom container factory action.</summary>
+        /// <param name="containerFactory">An action that receives the host's service provider for additional container configuration. Cannot be null.</param>
+        /// <returns>The original host instance after applying the dependency resolver and container factory configuration.</returns>
         /// <remarks>This method enables integration with the Microsoft dependency resolver and allows for further
         /// customization of the service provider through the specified action. The method returns the same host instance to
         /// support fluent configuration.</remarks>
-        /// <param name="containerFactory">An action that receives the host's service provider for additional container configuration. Cannot be null.</param>
-        /// <returns>The original host instance after applying the dependency resolver and container factory configuration.</returns>
         public IHost? MapSplatLocator(Action<IServiceProvider?> containerFactory)
         {
             var c = host?.Services;
@@ -47,10 +48,11 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHostApplicationBuilder hostBuilder)
     {
         /// <summary>Configures Splat and ReactiveUI to use the Microsoft dependency injection system within the specified host application builder.</summary>
+        /// <returns>The same <see cref="IHostApplicationBuilder"/> instance, enabling method chaining.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         /// <remarks>This method sets up Splat and ReactiveUI to use the Microsoft.Extensions.DependencyInjection
         /// service provider, ensuring that dependencies are resolved through the application's DI container. Call this
         /// method during application startup before building the host.</remarks>
-        /// <returns>The same <see cref="IHostApplicationBuilder"/> instance, enabling method chaining.</returns>
         public IHostApplicationBuilder ConfigureSplatForMicrosoftDependencyResolver()
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -69,10 +71,11 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures the specified host builder to use the Microsoft dependency resolver for Splat and initializes ReactiveUI integration with .NET MAUI.</summary>
+        /// <returns>The same <see cref="IHostBuilder"/> instance so that additional configuration calls can be chained.</returns>
         /// <remarks>This method registers the Microsoft dependency resolver for Splat and sets up ReactiveUI for
         /// use with .NET MAUI applications. Call this method during application startup to ensure that Splat and ReactiveUI
         /// are properly integrated with the dependency injection system.</remarks>
-        /// <returns>The same <see cref="IHostBuilder"/> instance so that additional configuration calls can be chained.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder ConfigureSplatForMicrosoftDependencyResolver() =>
             hostBuilder.ConfigureServices(static (serviceCollection) =>
             {

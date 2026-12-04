@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
 
@@ -96,6 +97,7 @@ public class ReactivePluginScannerTests
     }
 
     /// <summary>A reactive shim test plugin implementation for unit testing purposes.</summary>
+    [DebuggerDisplay("Configured = {WasConfigured}")]
     public class ReactiveScannerTestPlugin : IPlugin
     {
         /// <summary>Gets a value indicating whether ConfigureHost was called.</summary>
@@ -106,6 +108,7 @@ public class ReactivePluginScannerTests
     }
 
     /// <summary>An abstract reactive shim plugin used to test that abstract classes are not discovered.</summary>
+    [DebuggerDisplay("Configured = {WasConfigured}")]
     public abstract class ReactiveAbstractTestPlugin : IPlugin
     {
         /// <summary>Gets a value indicating whether the plugin received host configuration.</summary>

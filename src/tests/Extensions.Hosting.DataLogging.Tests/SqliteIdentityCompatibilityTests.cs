@@ -96,11 +96,13 @@ public sealed class SqliteIdentityCompatibilityTests
         ServiceDescriptor? contextDescriptor = null;
         foreach (var descriptor in services)
         {
-            if (descriptor.ServiceType == contextType)
+            if (descriptor.ServiceType != contextType)
             {
-                contextDescriptor = descriptor;
-                break;
+                continue;
             }
+
+            contextDescriptor = descriptor;
+            break;
         }
 
         await Assert.That(contextDescriptor).IsNotNull();

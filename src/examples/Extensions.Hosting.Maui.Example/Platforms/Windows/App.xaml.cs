@@ -2,9 +2,12 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+
 namespace Extensions.Hosting.Maui.Example.WinUI;
 
 /// <summary>Provides application-specific behavior to supplement the default Application class.</summary>
+[DebuggerDisplay("Theme = {RequestedTheme}")]
 public partial class App : MauiWinUIApplication
 {
     /// <summary>Initializes a new instance of the <see cref="App"/> class.</summary>

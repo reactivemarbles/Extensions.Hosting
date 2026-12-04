@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.Wpf;
@@ -130,6 +131,7 @@ public sealed class ReactiveWpfSchedulerTests
     private sealed class EmptyServiceProvider : IServiceProvider
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public object? GetService(Type serviceType) => null;
     }
 }

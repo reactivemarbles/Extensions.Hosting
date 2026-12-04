@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -28,7 +29,9 @@ internal interface IWinUIThreadRuntime
     /// <param name="serviceProvider">The service provider used to resolve window dependencies.</param>
     /// <param name="windowType">The type of window to create.</param>
     /// <returns>The created WinUI window.</returns>
-    Window CreateWindow(IServiceProvider serviceProvider, Type windowType);
+    Window CreateWindow(
+        IServiceProvider serviceProvider,
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type windowType);
 
     /// <summary>Activates the specified WinUI window.</summary>
     /// <param name="window">The window to activate.</param>

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using ReactiveMarbles.Extensions.Hosting.Wpf;
@@ -9,6 +10,7 @@ using ReactiveMarbles.Extensions.Hosting.Wpf;
 namespace Extensions.Hosting.Wpf.Example;
 
 /// <summary>Interaction logic for MainWindow.xaml.</summary>
+[DebuggerDisplay("Title = {Title,nq}")]
 public partial class MainWindow : IWpfShell
 {
     /// <summary>Logs that the second window is opening.</summary>

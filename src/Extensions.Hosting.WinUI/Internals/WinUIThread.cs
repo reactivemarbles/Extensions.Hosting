@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveMarbles.Extensions.Hosting.UiThread;
@@ -14,6 +15,7 @@ namespace ReactiveMarbles.Extensions.Hosting.WinUI.Internals;
 /// application. It ensures that the necessary WinUI services and synchronization context are initialized on the correct
 /// thread. The WinUI application and its main window are created and activated as part of the thread startup
 /// process.</remarks>
+[DebuggerDisplay("Running = {UiContext.IsRunning}")]
 public class WinUIThread : BaseUiThread<IWinUIContext>
 {
     /// <summary>Stores the default platform application-loop runtime.</summary>
@@ -33,6 +35,7 @@ public class WinUIThread : BaseUiThread<IWinUIContext>
     /// <param name="serviceProvider">The service provider used to resolve WinUI application services and dependencies.</param>
     /// <param name="runtime">The platform application-loop runtime.</param>
     /// <param name="useDedicatedUiThread">Whether to start work on a dedicated UI thread.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="runtime"/> is null.</exception>
     internal WinUIThread(IServiceProvider serviceProvider, IWinUIThreadRuntime runtime, bool useDedicatedUiThread)
         : base(serviceProvider, useDedicatedUiThread)
     {

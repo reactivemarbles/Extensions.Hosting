@@ -927,6 +927,10 @@ plug-ins. The caller owns explicit instances; registration does not automaticall
 register or dispose the plug-in itself. This registration path performs no reflection
 or assembly loading; the plug-in's own implementation determines its trimming needs.
 
+For Native AOT hosts, use explicit registration with plug-ins referenced at build
+time. Runtime plug-in discovery and loading assemblies from disk require a runtime
+that supports dynamic managed assembly loading.
+
 ### Host Scanning Example
 
 ```csharp

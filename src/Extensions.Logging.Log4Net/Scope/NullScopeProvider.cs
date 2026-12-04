@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 
 namespace ReactiveMarbles.Extensions.Logging.Log4Net.Scope;
@@ -25,5 +26,6 @@ internal sealed class NullScopeProvider : IExternalScopeProvider
     }
 
     /// <inheritdoc/>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable Push(object? state) => NullScope.Instance;
 }

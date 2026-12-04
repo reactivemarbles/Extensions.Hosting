@@ -29,11 +29,11 @@ public static class Program
         LoggerMessage.Define(LogLevel.Information, new(2, nameof(ApplicationRunning)), "Application running.");
 
     /// <summary>Initializes and runs the Avalonia application with configured logging, application settings, and main window.</summary>
+    /// <param name="args">An array of command-line arguments that configure application behavior at startup.</param>
+    /// <returns>The application exit code.</returns>
     /// <remarks>This method sets up the application host with logging, configuration, and Avalonia-specific
     /// settings, including the main application and window. The application runs until it is closed or
     /// terminated.</remarks>
-    /// <param name="args">An array of command-line arguments that configure application behavior at startup.</param>
-    /// <returns>The application exit code.</returns>
     [STAThread]
     public static int Main(string[] args)
     {

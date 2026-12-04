@@ -5,8 +5,11 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Threading;
 using System.Xml;
 using System.Xml.Linq;
 using System.Xml.XPath;
@@ -24,6 +27,7 @@ namespace ReactiveMarbles.Extensions.Logging;
 
 /// <summary>The log4net provider class.</summary>
 /// <seealso cref="ILoggerProvider" />
+[DebuggerDisplay("Repository = {_loggerRepository.Name,nq}")]
 public class Log4NetProvider : ILoggerProvider, ISupportExternalScope
 {
     /// <summary>The loggers collection.</summary>
@@ -36,7 +40,7 @@ public class Log4NetProvider : ILoggerProvider, ISupportExternalScope
     private readonly Log4NetProviderOptions _options;
 
     /// <summary>Prevents to dispose the object more than single time.</summary>
-    private bool _disposedValue;
+    private int _disposedValue;
 
     /// <summary>Initializes a new instance of the <see cref="Log4NetProvider"/> class.</summary>
     public Log4NetProvider()
@@ -81,14 +85,20 @@ public class Log4NetProvider : ILoggerProvider, ISupportExternalScope
 
     /// <summary>Creates the logger.</summary>
     /// <returns>An instance of the <see cref="ILogger"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ILogger CreateLogger() =>
         CreateLogger(_options.Name ?? string.Empty);
 
     /// <summary>Creates the logger.</summary>
     /// <param name="categoryName">The category name.</param>
     /// <returns>An instance of the <see cref="ILogger"/>.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public ILogger CreateLogger(string categoryName) =>
-        _loggers.GetOrAdd(categoryName, CreateLoggerImplementation);
+#if NET5_0_OR_GREATER
+        _loggers.GetOrAdd(categoryName, static (name, provider) => provider.CreateLoggerImplementation(name), this);
+#else
+        _loggers.TryGetValue(categoryName, out var logger) ? logger : _loggers.GetOrAdd(categoryName, CreateLoggerImplementation);
+#endif
 
     /// <summary>Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.</summary>
     public void Dispose()
@@ -98,28 +108,23 @@ public class Log4NetProvider : ILoggerProvider, ISupportExternalScope
     }
 
     /// <summary>Sets the external scope provider to be used for logging operations.</summary>
-    /// <remarks>Use this method to configure how scope information is managed and included in log messages.
-    /// Setting the scope provider to null disables external scoping support.</remarks>
     /// <param name="scopeProvider">The external scope provider that supplies scope information for log entries. Can be null to disable external
     /// scoping.</param>
+    /// <remarks>Use this method to configure how scope information is managed and included in log messages.
+    /// Setting the scope provider to null disables external scoping support.</remarks>
     public void SetScopeProvider(IExternalScopeProvider scopeProvider) => ExternalScopeProvider = scopeProvider;
 
     /// <summary>Releases unmanaged and - optionally - managed resources.</summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (_disposedValue)
+        if (Interlocked.Exchange(ref _disposedValue, 1) != 0 || !disposing)
         {
             return;
         }
 
-        if (disposing)
-        {
-            _loggerRepository.Shutdown();
-            _loggers.Clear();
-        }
-
-        _disposedValue = true;
+        _loggerRepository.Shutdown();
+        _loggers.Clear();
     }
 
     /// <summary>Ensures that the provided option combinations are valid.</summary>

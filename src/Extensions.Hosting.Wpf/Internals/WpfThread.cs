@@ -13,13 +13,13 @@ using ReactiveMarbles.Extensions.Hosting.UiThread;
 namespace ReactiveMarbles.Extensions.Hosting.Wpf.Internals;
 
 /// <summary>Provides a dedicated UI thread for running a Windows Presentation Foundation (WPF) application, managing its lifecycle and synchronization context.</summary>
+/// <param name="serviceProvider">The service provider used to resolve WPF application services, shell windows, and related dependencies required for
+/// initializing and running the WPF UI thread. Cannot be null.</param>
 /// <remarks>WpfThread is intended for scenarios where a WPF application needs to be hosted on a separate thread,
 /// such as in multi-threaded or headless environments. It sets up the necessary synchronization context and manages the
 /// startup and shutdown of the WPF application. The type expects services implementing IWpfService and IWpfShell to be
 /// registered with the provided IServiceProvider. Thread safety and correct service registration are the responsibility
 /// of the caller.</remarks>
-/// <param name="serviceProvider">The service provider used to resolve WPF application services, shell windows, and related dependencies required for
-/// initializing and running the WPF UI thread. Cannot be null.</param>
 public class WpfThread(IServiceProvider serviceProvider) : BaseUiThread<IWpfContext>(serviceProvider)
 {
     /// <inheritdoc />
@@ -56,6 +56,7 @@ public class WpfThread(IServiceProvider serviceProvider) : BaseUiThread<IWpfCont
     /// <summary>Runs the configured WPF application from its dispatcher.</summary>
     /// <param name="wpfApplication">The WPF application to run.</param>
     /// <param name="currentThreadOwnsApplicationDispatcher">Whether the startup thread owns the application dispatcher.</param>
+    /// <exception cref="InvalidOperationException">Thrown when the configured window does not implement the required shell interface.</exception>
     private void RunApplicationOnDispatcher(Application wpfApplication, bool currentThreadOwnsApplicationDispatcher)
     {
         // Mark the application as running

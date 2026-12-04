@@ -11,6 +11,8 @@ using Nuke.Common.Tools.PowerShell;
 using CP.BuildTools;
 using Nuke.Common.Tools.MSBuild;
 
+namespace Extensions.Hosting.Build;
+
 ////[GitHubActions(
 ////    "BuildOnly",
 ////    GitHubActionsImage.WindowsLatest,
@@ -36,10 +38,13 @@ sealed partial class Build : NukeBuild
     [Parameter("Configuration to build - Default is 'Debug' (local) or 'Release' (server)")]
     readonly Configuration Configuration = IsLocalBuild ? Configuration.Debug : Configuration.Release;
 
-    AbsolutePath PackagesDirectory => RootDirectory / "output";
+    static AbsolutePath PackagesDirectory => RootDirectory / "output";
 
     Target Print => _ => _
-        .Executes(() => Log.Information("MinVerVersionOverride = {Value}", Environment.GetEnvironmentVariable("MinVerVersionOverride") ?? "<auto>"));
+        .Executes(() => Log.Information(
+            "MinVerVersionOverride = {Value} ({Configuration} build)",
+            Environment.GetEnvironmentVariable("MinVerVersionOverride") ?? "<auto>",
+            Configuration));
 
     Target Clean => _ => _
         .Before(Restore)

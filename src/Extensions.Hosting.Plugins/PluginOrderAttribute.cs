@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 
 #if REACTIVE_SHIM
 namespace ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
@@ -15,6 +16,7 @@ namespace ReactiveMarbles.Extensions.Hosting.Plugins;
 /// Lower order values indicate earlier initialization. If multiple plug-ins have the same order, their relative
 /// initialization order is unspecified.</remarks>
 [AttributeUsage(AttributeTargets.Class, Inherited = false)]
+[DebuggerDisplay("Order = {Order}")]
 public sealed class PluginOrderAttribute : Attribute
 {
     /// <summary>Initializes a new instance of the <see cref="PluginOrderAttribute"/> class.</summary>
@@ -27,11 +29,11 @@ public sealed class PluginOrderAttribute : Attribute
     public PluginOrderAttribute(int order) => Order = order;
 
     /// <summary>Initializes a new instance of the <see cref="PluginOrderAttribute"/> class using the specified enumeration value.</summary>
+    /// <param name="enumValue">An enumeration value that determines the order in which the plugin is processed. The value is converted to its
+    /// underlying integer representation.</param>
     /// <remarks>This constructor allows specifying the plugin order using an enumeration, which is internally
     /// converted to an integer. This can improve code readability and maintainability when plugin order is defined by
     /// an enum.</remarks>
-    /// <param name="enumValue">An enumeration value that determines the order in which the plugin is processed. The value is converted to its
-    /// underlying integer representation.</param>
     public PluginOrderAttribute(object enumValue)
         : this(Convert.ToInt32(enumValue))
     {

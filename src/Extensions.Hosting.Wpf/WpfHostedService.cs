@@ -12,12 +12,12 @@ using ReactiveMarbles.Extensions.Hosting.Wpf.Internals;
 namespace ReactiveMarbles.Extensions.Hosting.Wpf;
 
 /// <summary>Provides an implementation of IHostedService that manages the lifetime of a WPF application within a generic host environment.</summary>
-/// <remarks>This service enables integration of a WPF application's main loop with the .NET Generic Host,
-/// allowing WPF applications to participate in host-managed startup and shutdown sequences. It is typically registered
-/// as a singleton in the application's dependency injection container.</remarks>
 /// <param name="logger">The logger used to record diagnostic messages for the hosted service.</param>
 /// <param name="wpfThread">The WpfThread instance responsible for managing the WPF application's UI thread.</param>
 /// <param name="wpfContext">The IWpfContext that provides access to the WPF application's context and dispatcher.</param>
+/// <remarks>This service enables integration of a WPF application's main loop with the .NET Generic Host,
+/// allowing WPF applications to participate in host-managed startup and shutdown sequences. It is typically registered
+/// as a singleton in the application's dependency injection container.</remarks>
 public class WpfHostedService(ILogger<WpfHostedService> logger, WpfThread wpfThread, IWpfContext wpfContext) : IHostedService
 {
     /// <summary>Logs when the WPF application is stopping.</summary>

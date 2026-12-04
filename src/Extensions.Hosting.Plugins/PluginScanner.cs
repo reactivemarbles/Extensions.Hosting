@@ -19,12 +19,12 @@ namespace ReactiveMarbles.Extensions.Hosting.Plugins;
 public static class PluginScanner
 {
     /// <summary>Discovers and instantiates plugins from the specified assembly using a naming convention.</summary>
-    /// <remarks>This method looks for a type named 'Plugin' in the root namespace of the provided assembly.
-    /// The type must implement the IPlugin interface and have a public parameterless constructor. If no such type
-    /// exists, the method returns an empty sequence.</remarks>
     /// <param name="pluginAssembly">The assembly to search for a type named 'Plugin' within its root namespace. Cannot be null.</param>
     /// <returns>An enumerable containing the instantiated plugin if a matching type is found; otherwise, an empty enumerable.</returns>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="pluginAssembly"/> is null.</exception>
+    /// <remarks>This method looks for a type named 'Plugin' in the root namespace of the provided assembly.
+    /// The type must implement the IPlugin interface and have a public parameterless constructor. If no such type
+    /// exists, the method returns an empty sequence.</remarks>
     public static IEnumerable<IPlugin> ByNamingConvention(Assembly pluginAssembly)
     {
         _ = pluginAssembly ?? throw new ArgumentNullException(nameof(pluginAssembly));
@@ -33,13 +33,13 @@ public static class PluginScanner
     }
 
     /// <summary>Scans the specified assembly for types that implement the IPlugin interface and creates instances of each discovered plugin type.</summary>
-    /// <remarks>Only non-abstract, public classes that implement IPlugin are considered. Each type is
-    /// instantiated using its parameterless constructor. If instantiation fails, the corresponding element in the
-    /// returned collection will be null.</remarks>
     /// <param name="pluginAssembly">The assembly to scan for types implementing the IPlugin interface. Cannot be null.</param>
     /// <returns>An enumerable collection of IPlugin instances representing each non-abstract, public class in the assembly that
     /// implements IPlugin. The collection may contain null values if a plugin type cannot be instantiated.</returns>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="pluginAssembly"/> is null.</exception>
+    /// <remarks>Only non-abstract, public classes that implement IPlugin are considered. Each type is
+    /// instantiated using its parameterless constructor. If instantiation fails, the corresponding element in the
+    /// returned collection will be null.</remarks>
     public static IEnumerable<IPlugin> ScanForPluginInstances(Assembly pluginAssembly)
     {
         _ = pluginAssembly ?? throw new ArgumentNullException(nameof(pluginAssembly));
@@ -67,10 +67,9 @@ public static class PluginScanner
     /// <returns>The plugin instances created from matching exported types.</returns>
     private static IEnumerable<IPlugin> ScanForPluginInstancesCore(Assembly pluginAssembly)
     {
-        var pluginType = typeof(IPlugin);
         foreach (var type in pluginAssembly.ExportedTypes)
         {
-            if (!pluginType.IsAssignableFrom(type) || !type.IsClass || type.IsAbstract)
+            if (!typeof(IPlugin).IsAssignableFrom(type) || !type.IsClass || type.IsAbstract)
             {
                 continue;
             }

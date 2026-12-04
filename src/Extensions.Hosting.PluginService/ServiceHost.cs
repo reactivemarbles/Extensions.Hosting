@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -31,6 +32,7 @@ public static class ServiceHost
     /// <param name="type">The type representing the plugin to host.</param>
     /// <param name="args">The command-line arguments.</param>
     /// <returns>A task that represents the host lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Task Create(Type type, string[] args) =>
         new ServiceHostRunner(Runtime).Create(type, args, null, null, "ReactiveMarbles.Plugin", null);
 
@@ -42,6 +44,7 @@ public static class ServiceHost
     /// <param name="nameSpace">The namespace pattern used to locate plugin assemblies.</param>
     /// <param name="targetRuntime">The target runtime identifier.</param>
     /// <returns>A task that represents the host lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Task Create(Type type, string[] args, Func<IHostBuilder?, IHostBuilder?>? hostBuilder, Action<IHost>? configureHost, string nameSpace, string? targetRuntime) =>
         new ServiceHostRunner(Runtime).Create(type, args, hostBuilder, configureHost, nameSpace, targetRuntime);
 
@@ -49,6 +52,7 @@ public static class ServiceHost
     /// <param name="type">The application entry type.</param>
     /// <param name="args">The command-line arguments.</param>
     /// <returns>A task that represents the application lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Task CreateApplication(Type type, string[] args) =>
         new ServiceHostRunner(Runtime).CreateApplication(type, args, null, null, "ReactiveMarbles.Plugin", null);
 
@@ -60,6 +64,7 @@ public static class ServiceHost
     /// <param name="nameSpace">The namespace pattern used to locate plugin assemblies.</param>
     /// <param name="targetRuntime">The target runtime identifier.</param>
     /// <returns>A task that represents the host lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Task CreateApplication(
         Type type,
         string[] args,
@@ -73,6 +78,7 @@ public static class ServiceHost
     /// <param name="host">The host to run.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>A task that completes when the host stops.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static Task RunAsync(IHost host, CancellationToken cancellationToken) => Runtime.RunAsync(host, cancellationToken);
 
     /// <summary>Sets the current default logger.</summary>
@@ -82,6 +88,8 @@ public static class ServiceHost
     /// <summary>Temporarily replaces the operating-system runtime.</summary>
     /// <param name="runtime">The runtime to use while the returned scope is active.</param>
     /// <returns>A scope that restores the previous runtime when disposed.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="runtime"/> is null.</exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static IDisposable UseRuntime(IServiceHostRuntime runtime) =>
         new RuntimeScope(Interlocked.Exchange(ref _runtime, runtime ?? throw new ArgumentNullException(nameof(runtime))));
 
@@ -90,6 +98,7 @@ public static class ServiceHost
     private sealed class RuntimeScope(IServiceHostRuntime previousRuntime) : IDisposable
     {
         /// <inheritdoc/>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Dispose() => Volatile.Write(ref _runtime, previousRuntime);
     }
 }

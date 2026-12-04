@@ -4,7 +4,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileSystemGlobbing;
@@ -14,6 +16,7 @@ namespace Extensions.Hosting.Benchmarks;
 
 /// <summary>Measures the plugin filtering and ordering path used during host startup.</summary>
 [MemoryDiagnoser]
+[DebuggerDisplay("Plugin count = {PluginCount}")]
 public class PluginOrderingBenchmarks
 {
     /// <summary>The number of plugin order variants in the benchmark fixture.</summary>
@@ -45,6 +48,7 @@ public class PluginOrderingBenchmarks
     /// <summary>Filters nullable results and orders all discovered plugins.</summary>
     /// <returns>The ordered plugin list.</returns>
     [Benchmark]
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public List<IPlugin> OrderPlugins() =>
         HostBuilderPluginExtensions.GetOrderedPlugins(_pluginBuilder, _assemblies);
 

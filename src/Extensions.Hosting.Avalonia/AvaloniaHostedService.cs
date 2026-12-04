@@ -12,6 +12,9 @@ using ReactiveMarbles.Extensions.Hosting.Avalonia.Internals;
 namespace ReactiveMarbles.Extensions.Hosting.Avalonia;
 
 /// <summary>Provides a hosted service for managing the lifecycle of an Avalonia application within a hosted environment.</summary>
+/// <param name="logger">The logger used to record operational messages and diagnostics for the AvaloniaHostedService.</param>
+/// <param name="avaloniaThread">The AvaloniaThread instance that manages the threading model for Avalonia application operations.</param>
+/// <param name="avaloniaContext">The IAvaloniaContext instance that provides access to Avalonia-specific services and context information.</param>
 /// <remarks>This service is responsible for starting and stopping the Avalonia application, ensuring that the UI
 /// thread is properly managed. It requires a valid logger, threading model, and Avalonia context to function
 /// correctly.</remarks>
@@ -21,9 +24,6 @@ namespace ReactiveMarbles.Extensions.Hosting.Avalonia;
 /// <remarks>This constructor configures the AvaloniaHostedService with the required dependencies for
 /// hosting an Avalonia application. Ensure that all parameters are valid and not null to avoid runtime
 /// errors.</remarks>
-/// <param name="logger">The logger used to record operational messages and diagnostics for the AvaloniaHostedService.</param>
-/// <param name="avaloniaThread">The AvaloniaThread instance that manages the threading model for Avalonia application operations.</param>
-/// <param name="avaloniaContext">The IAvaloniaContext instance that provides access to Avalonia-specific services and context information.</param>
 public class AvaloniaHostedService(ILogger<AvaloniaHostedService> logger, AvaloniaThread avaloniaThread, IAvaloniaContext avaloniaContext) : IHostedService
 {
     /// <summary>Logs when the Avalonia application is stopping.</summary>

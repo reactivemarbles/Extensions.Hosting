@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -65,6 +66,7 @@ public sealed class ZeroShellCoverageTests
         }
 
         /// <summary>Runs the protected WPF UI-thread start implementation.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void RunUiThreadStart() => UiThreadStart();
     }
 

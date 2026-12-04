@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -14,6 +15,7 @@ using ReactiveMarbles.Extensions.Hosting.Avalonia;
 namespace Extensions.Hosting.Avalonia.Example;
 
 /// <summary>A simple example Avalonia window.</summary>
+[DebuggerDisplay("Title = {Title,nq}")]
 public partial class MainWindow : Window, IAvaloniaShell
 {
     /// <summary>Logs exit button clicks.</summary>
@@ -30,9 +32,9 @@ public partial class MainWindow : Window, IAvaloniaShell
     }
 
     /// <summary>Initializes a new instance of the <see cref="MainWindow"/> class and sets up the user interface and event handlers.</summary>
+    /// <param name="logger">The logger used to record events and errors within the MainWindow.</param>
     /// <remarks>This constructor initializes the UI components and attaches the Click event handler for the
     /// Exit button, enabling the application to close when the button is clicked.</remarks>
-    /// <param name="logger">The logger used to record events and errors within the MainWindow.</param>
     public MainWindow(ILogger<MainWindow> logger)
     {
         InitializeComponent();

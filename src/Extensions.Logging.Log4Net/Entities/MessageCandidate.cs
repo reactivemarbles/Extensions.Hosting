@@ -3,16 +3,18 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 
 namespace ReactiveMarbles.Extensions.Logging.Log4Net.Entities;
 
 /// <summary>Represents a candidate log message, including its log level, event identifier, state, optional exception, and a formatter function for generating the message text.</summary>
+/// <typeparam name="TState">The type of the state object associated with the log message. This provides contextual information or content for
+/// the log entry.</typeparam>
 /// <remarks>Use this struct to encapsulate all information required to format and emit a log message. The
 /// formatter function can be used to produce the final log message string based on the provided state and exception.
 /// This type is typically used in logging frameworks to defer message formatting until it is needed.</remarks>
-/// <typeparam name="TState">The type of the state object associated with the log message. This provides contextual information or content for
-/// the log entry.</typeparam>
+[DebuggerDisplay("Level = {LogLevel}, Event = {EventId}")]
 public readonly record struct MessageCandidate<TState>
 {
     /// <summary>Initializes a new instance of the <see cref="MessageCandidate{TState}"/> class.</summary>

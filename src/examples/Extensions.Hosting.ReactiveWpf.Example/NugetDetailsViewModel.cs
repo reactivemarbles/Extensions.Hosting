@@ -10,6 +10,7 @@ namespace Extensions.Hosting.Reactive.Example;
 
 /// <summary>Represents package detail information shown in search results.</summary>
 /// <seealso cref="ReactiveObject" />
+[DebuggerDisplay("Title = {Title,nq}")]
 public class NugetDetailsViewModel : ReactiveObject
 {
     /// <summary>Stores the metadata value.</summary>

@@ -94,13 +94,13 @@ public class Log4NetLoggingEventFactory : ILog4NetLoggingEventFactory
     /// an <see cref="IEnumerable{T}"/> where T is <see cref="KeyValuePair{TKey,TValue}"/> and where TKey is
     /// <see cref="string"/>.
     /// </summary>
+    /// <param name="loggingEvent">The <see cref="LoggingEvent"/> the scope information will be added to.</param>
+    /// <param name="scopeProvider">The external provider for the current logging scope.</param>
     /// <remarks>
     /// The default implementation will call Convert.ToString(scope, CultureInfo.InvariantCulture) on all scope objects.
     /// If you want to do this conversion inside the Log4Net Pipeline, e. g. with a custom layout, you can override this
     /// method and change the behaviour.
     /// </remarks>
-    /// <param name="loggingEvent">The <see cref="LoggingEvent"/> the scope information will be added to.</param>
-    /// <param name="scopeProvider">The external provider for the current logging scope.</param>
     protected virtual void EnrichWithScopes(LoggingEvent loggingEvent, IExternalScopeProvider scopeProvider) =>
         scopeProvider?.ForEachScope(AddScopeProperties, loggingEvent);
 
@@ -129,6 +129,26 @@ public class Log4NetLoggingEventFactory : ILog4NetLoggingEventFactory
     /// <returns>true when the scope was an enumerable scope; otherwise, false.</returns>
     private static bool TryAddEnumerableScope(object scope, LoggingEvent loggingEvent)
     {
+        if (scope is KeyValuePair<string, object?>[] objectPairs)
+        {
+            foreach (var pair in objectPairs)
+            {
+                AppendProperty(loggingEvent, pair.Key, Convert.ToString(pair.Value, CultureInfo.InvariantCulture));
+            }
+
+            return true;
+        }
+
+        if (scope is KeyValuePair<string, string>[] stringPairs)
+        {
+            foreach (var pair in stringPairs)
+            {
+                AppendProperty(loggingEvent, pair.Key, pair.Value);
+            }
+
+            return true;
+        }
+
         if (scope is not IEnumerable collection)
         {
             return false;

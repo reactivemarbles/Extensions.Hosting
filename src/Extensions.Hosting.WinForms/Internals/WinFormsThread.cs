@@ -13,12 +13,12 @@ using ReactiveMarbles.Extensions.Hosting.UiThread;
 namespace ReactiveMarbles.Extensions.Hosting.WinForms.Internals;
 
 /// <summary>Provides a dedicated UI thread for running Windows Forms applications with dependency injection support.</summary>
+/// <param name="serviceProvider">The service provider used to resolve Windows Forms services and shells required by the UI thread. Cannot be null.</param>
 /// <remarks>This class manages the lifecycle of a Windows Forms message loop on a separate thread, allowing for
 /// integration with dependency injection and service-based architectures. It is typically used in scenarios where
 /// Windows Forms UI components need to be hosted or controlled from a background or non-main thread context. The thread
 /// automatically configures the synchronization context and visual styles as needed. Thread safety and correct disposal
 /// of UI resources are the responsibility of the caller.</remarks>
-/// <param name="serviceProvider">The service provider used to resolve Windows Forms services and shells required by the UI thread. Cannot be null.</param>
 public class WinFormsThread(IServiceProvider serviceProvider) : BaseUiThread<IWinFormsContext>(serviceProvider)
 {
     /// <inheritdoc />

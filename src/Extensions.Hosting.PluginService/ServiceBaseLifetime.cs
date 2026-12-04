@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.ServiceProcess;
 using Microsoft.Extensions.Hosting;
 
@@ -14,6 +16,7 @@ namespace ReactiveMarbles.Extensions.Hosting.PluginService;
 /// <summary>Provides an <see cref="IHostLifetime"/> implementation backed by <see cref="ServiceBase"/>.</summary>
 /// <seealso cref="ServiceBase" />
 /// <seealso cref="IHostLifetime" />
+[DebuggerDisplay("Service = {ServiceName,nq}, Start = {_delayStart.Task.Status}")]
 public class ServiceBaseLifetime : ServiceBase, IHostLifetime
 {
     /// <summary>Stores the delay start value.</summary>
@@ -32,6 +35,7 @@ public class ServiceBaseLifetime : ServiceBase, IHostLifetime
     /// <summary>Initializes a new instance of the <see cref="ServiceBaseLifetime"/> class with a service runtime.</summary>
     /// <param name="applicationLifetime">The application lifetime.</param>
     /// <param name="runtime">The operating-system service runtime.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="applicationLifetime"/> or <paramref name="runtime"/> is null.</exception>
     internal ServiceBaseLifetime(IHostApplicationLifetime applicationLifetime, IServiceHostRuntime runtime)
     {
         ApplicationLifetime = applicationLifetime ?? throw new ArgumentNullException(nameof(applicationLifetime));
@@ -48,12 +52,17 @@ public class ServiceBaseLifetime : ServiceBase, IHostLifetime
     /// </returns>
     public Task WaitForStartAsync(CancellationToken cancellationToken)
     {
-        _ = cancellationToken.Register(
-            static state => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(),
-            _delayStart);
+#if NETFRAMEWORK
+        _ = cancellationToken.Register(static state => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(), _delayStart);
+#else
+        _ = cancellationToken.UnsafeRegister(static state => _ = ((TaskCompletionSource<object>)state!).TrySetCanceled(), _delayStart);
+#endif
+
+        // Custom service runtimes can use the host's ambient execution context.
         _ = ApplicationLifetime.ApplicationStopping.Register(
             static state => ((ServiceBaseLifetime)state!).StopService(),
-            this);
+            this,
+            useSynchronizationContext: false);
 
         new Thread(Run).Start(); // Otherwise this would block and prevent IHost.StartAsync from finishing.
         return _delayStart.Task;
@@ -103,5 +112,6 @@ public class ServiceBaseLifetime : ServiceBase, IHostLifetime
     }
 
     /// <summary>Requests that the configured runtime stops this service.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private void StopService() => _runtime.StopService(this);
 }

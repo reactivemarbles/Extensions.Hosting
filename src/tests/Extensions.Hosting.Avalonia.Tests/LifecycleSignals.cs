@@ -2,11 +2,13 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using Avalonia;
 
 namespace Extensions.Hosting.Avalonia.Tests;
 
 /// <summary>Captures bounded Avalonia application lifecycle events.</summary>
+[DebuggerDisplay("Initialization = {Initialized.Task.Status}")]
 public sealed class LifecycleSignals
 {
     /// <summary>Gets the application initialization completion source.</summary>

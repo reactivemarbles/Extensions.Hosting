@@ -21,13 +21,13 @@ public static class AssemblyLoadContextExtensions
     extension(AssemblyLoadContext assemblyLoadContext)
     {
         /// <summary>Attempts to find an assembly with the specified name in the given assembly load context.</summary>
-        /// <remarks>The search compares only the simple name of the assembly (the Name property) and does not
-        /// consider version, culture, or public key token. If multiple assemblies with the same name exist in the context,
-        /// the first match is returned.</remarks>
         /// <param name="assemblyName">The name of the assembly to locate. Only the <see cref="AssemblyName.Name"/> property is used for comparison.</param>
         /// <param name="foundAssembly">When this method returns, contains the assembly that matches the specified name, if found; otherwise, null. This
         /// parameter is passed uninitialized.</param>
         /// <returns><see langword="true"/> if an assembly with the specified name is found; otherwise, <see langword="false"/>.</returns>
+        /// <remarks>The search compares only the simple name of the assembly (the Name property) and does not
+        /// consider version, culture, or public key token. If multiple assemblies with the same name exist in the context,
+        /// the first match is returned.</remarks>
         public bool TryGetAssembly(AssemblyName assemblyName, out Assembly? foundAssembly)
         {
             if (assemblyLoadContext is null)

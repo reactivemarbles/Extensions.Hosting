@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using ReactiveMarbles.Extensions.Hosting.Wpf;
 using ReactiveUI;
 
@@ -14,6 +15,7 @@ namespace Extensions.Hosting.Reactive.Example;
 /// </summary>
 /// <seealso cref="IWpfShell" />
 /// <seealso cref="System.Windows.Markup.IComponentConnector" />
+[DebuggerDisplay("Title = {Title,nq}")]
 public partial class MainWindow : ReactiveWindow<AppViewModel>, IWpfShell
 {
     /// <summary>Initializes a new instance of the <see cref="MainWindow"/> class.</summary>

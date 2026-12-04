@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -22,22 +23,32 @@ namespace ReactiveMarbles.Extensions.Hosting.Identity.EntityFrameworkCore;
 /// configuration.</remarks>
 public static class HostBuilderEntityFrameworkCoreExtensions
 {
+    /// <summary>Creates a SQLite connection string for an in-memory database.</summary>
+    /// <returns>A SQLite connection string for an in-memory database.</returns>
+    /// <remarks>In-memory SQLite databases are useful for testing scenarios where you need a fast,
+    /// isolated database that doesn't persist to disk. Note that in-memory databases only persist
+    /// as long as the connection remains open.</remarks>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static string CreateInMemoryConnectionString() =>
+        CreateInMemoryConnectionString(null);
+
     /// <summary>Provides extension members for this receiver.</summary>
     /// <param name="builder">The receiver instance.</param>
     extension(IHostApplicationBuilder builder)
     {
         /// <summary>Configures Entity Framework Core with SQLite and ASP.NET Core Identity using IHostApplicationBuilder.</summary>
-        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
-        /// sets up both Entity Framework Core and ASP.NET Core Identity with the specified user and role types.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <typeparam name="TUser">The type representing application users for ASP.NET Core Identity.</typeparam>
         /// <typeparam name="TRole">The type representing application roles for ASP.NET Core Identity.</typeparam>
         /// <param name="connectionStringName">The name of the connection string in the configuration. Cannot be null or whitespace.</param>
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
+        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
+        /// sets up both Entity Framework Core and ASP.NET Core Identity with the specified user and role types.</remarks>
         [SuppressMessage(
             "Design",
             "SST2307",
             Justification = "Explicit Identity types preserve the public overload signatures released in version 4.1.0.")]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder AddSqliteWithIdentity<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TContext,
             TUser,
@@ -56,6 +67,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> is null.</exception>
         [SuppressMessage(
             "Design",
             "SST2307",
@@ -87,16 +99,17 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with SQLite and ASP.NET Core Identity (user only) using IHostApplicationBuilder.</summary>
-        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
-        /// sets up both Entity Framework Core and ASP.NET Core Identity with the specified user type only.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <typeparam name="TUser">The type representing application users for ASP.NET Core Identity.</typeparam>
         /// <param name="connectionStringName">The name of the connection string in the configuration. Cannot be null or whitespace.</param>
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
+        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
+        /// sets up both Entity Framework Core and ASP.NET Core Identity with the specified user type only.</remarks>
         [SuppressMessage(
             "Design",
             "SST2307",
             Justification = "Explicit Identity types preserve the public overload signatures released in version 4.1.0.")]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder AddSqliteWithIdentity<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TContext,
             TUser>(string connectionStringName)
@@ -112,6 +125,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> is null.</exception>
         [SuppressMessage(
             "Design",
             "SST2307",
@@ -140,13 +154,14 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with SQLite using the IHostApplicationBuilder pattern.</summary>
-        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern
-        /// introduced in .NET 7+. It registers the DbContext with SQLite using the connection string
-        /// from configuration.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <param name="connectionStringName">The name of the connection string in the configuration. Cannot be null or whitespace.</param>
         /// <param name="contextFactory">Creates the context instance from the service provider and typed context options.</param>
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
+        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern
+        /// introduced in .NET 7+. It registers the DbContext with SQLite using the connection string
+        /// from configuration.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder AddSqliteDbContext<TContext>(
             string connectionStringName,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory)
@@ -161,6 +176,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> or <paramref name="contextFactory"/> is null.</exception>
         public IHostApplicationBuilder AddSqliteDbContext<TContext>(
             string connectionStringName,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory,
@@ -179,13 +195,14 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with SQLite and ASP.NET Core Identity using IHostApplicationBuilder.</summary>
-        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
-        /// sets up both Entity Framework Core and ASP.NET Core Identity with caller-provided identity configuration.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <param name="connectionStringName">The name of the connection string in the configuration. Cannot be null or whitespace.</param>
         /// <param name="contextFactory">Creates the context instance from the service provider and typed context options.</param>
         /// <param name="configureIdentity">Configures Identity services and returns the Identity builder to attach Entity Framework stores to.</param>
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
+        /// <remarks>This method provides integration with the modern IHostApplicationBuilder pattern and
+        /// sets up both Entity Framework Core and ASP.NET Core Identity with caller-provided identity configuration.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder AddSqliteWithIdentity<TContext>(
             string connectionStringName,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory,
@@ -202,6 +219,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IHostApplicationBuilder instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> or <paramref name="contextFactory"/> or <paramref name="configureIdentity"/> is null.</exception>
         public IHostApplicationBuilder AddSqliteWithIdentity<TContext>(
             string connectionStringName,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory,
@@ -229,12 +247,13 @@ public static class HostBuilderEntityFrameworkCoreExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures the host builder to use web host services with custom service configuration and optional scope validation.</summary>
-        /// <remarks>This method sets up minimal web host defaults and allows custom service registration for
-        /// scenarios where a full web application pipeline is not required. It is useful for integrating web host services
-        /// into generic host scenarios or for testing purposes.</remarks>
         /// <param name="configureServices">A delegate that configures the application's service collection. Invoked with the web host builder context and
         /// the service collection.</param>
         /// <returns>The same instance of the host builder for chaining further configuration.</returns>
+        /// <remarks>This method sets up minimal web host defaults and allows custom service registration for
+        /// scenarios where a full web application pipeline is not required. It is useful for integrating web host services
+        /// into generic host scenarios or for testing purposes.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices) =>
             hostBuilder.UseWebHostServices(configureServices, false);
@@ -243,6 +262,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="configureServices">The web host service configuration delegate.</param>
         /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
         /// <returns>The same instance of the host builder for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices,
             bool validateScopes)
@@ -257,14 +277,15 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures the host builder to use ASP.NET Core web host services with custom service and web host configuration.</summary>
-        /// <remarks>This method is intended for advanced scenarios where you need to customize both the web host
-        /// and its services during host building. It sets up a minimal web application to ensure the web host services are
-        /// available, even if no application logic is provided.</remarks>
         /// <param name="configureServices">A delegate that configures services for the web host. Receives the web host builder context and the service
         /// collection.</param>
         /// <param name="configureWebHost">A delegate that further configures the web host builder. Receives and returns an instance of <see
         /// cref="IWebHostBuilder"/>.</param>
         /// <returns>The same <see cref="IHostBuilder"/> instance for chaining further configuration.</returns>
+        /// <remarks>This method is intended for advanced scenarios where you need to customize both the web host
+        /// and its services during host building. It sets up a minimal web application to ensure the web host services are
+        /// available, even if no application logic is provided.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices,
             Func<IWebHostBuilder, IWebHostBuilder> configureWebHost) =>
@@ -275,6 +296,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="configureWebHost">The web host configuration delegate.</param>
         /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
         /// <returns>The same <see cref="IHostBuilder"/> instance for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices,
             Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
@@ -291,10 +313,6 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures the specified host builder to use web host services with custom service, web host, and application configuration.</summary>
-        /// <remarks>This method enables advanced scenarios where you need to customize the web host's services,
-        /// configuration, and application pipeline within a generic host. It is intended for use when integrating ASP.NET
-        /// Core web hosting into a generic host setup. The method applies the provided delegates in the order: web host
-        /// configuration, service configuration, and application pipeline configuration.</remarks>
         /// <param name="configureServices">A delegate that configures services for the web host. Receives the web host builder context and the service
         /// collection to configure.</param>
         /// <param name="configureWebHost">A delegate that configures the web host builder. Receives the current web host builder and returns the
@@ -302,6 +320,11 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="configureApp">A delegate that configures the application's request pipeline. Receives the application builder and returns the
         /// configured builder.</param>
         /// <returns>The same instance of the host builder for chaining further configuration.</returns>
+        /// <remarks>This method enables advanced scenarios where you need to customize the web host's services,
+        /// configuration, and application pipeline within a generic host. It is intended for use when integrating ASP.NET
+        /// Core web hosting into a generic host setup. The method applies the provided delegates in the order: web host
+        /// configuration, service configuration, and application pipeline configuration.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices,
             Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
@@ -314,6 +337,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="configureApp">The application pipeline configuration delegate.</param>
         /// <param name="validateScopes">true to validate service scopes; otherwise, false.</param>
         /// <returns>The same instance of the host builder for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostBuilder UseWebHostServices(
             Action<WebHostBuilderContext, IServiceCollection> configureServices,
             Func<IWebHostBuilder, IWebHostBuilder> configureWebHost,
@@ -336,10 +360,6 @@ public static class HostBuilderEntityFrameworkCoreExtensions
     extension(IServiceCollection services)
     {
         /// <summary>Configures Entity Framework Core with a SQLite provider and sets up ASP.NET Core Identity using the specified context, user, and role types.</summary>
-        /// <remarks>This method registers the DbContext with the SQLite provider and configures ASP.NET Core
-        /// Identity to use the specified user and role types with Entity Framework Core stores. It is typically called
-        /// during application startup to enable authentication and authorization using SQLite as the backing
-        /// store.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <typeparam name="TUser">The type representing application users for ASP.NET Core Identity.</typeparam>
         /// <typeparam name="TRole">The type representing application roles for ASP.NET Core Identity.</typeparam>
@@ -347,10 +367,15 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="connectionStringName">The name of the connection string in the configuration to use for the SQLite database. Cannot be null or
         /// whitespace.</param>
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
+        /// <remarks>This method registers the DbContext with the SQLite provider and configures ASP.NET Core
+        /// Identity to use the specified user and role types with Entity Framework Core stores. It is typically called
+        /// during application startup to enable authentication and authorization using SQLite as the backing
+        /// store.</remarks>
         [SuppressMessage(
             "Design",
             "SST2307",
             Justification = "Explicit Identity types preserve the public overload signatures released in version 4.1.0.")]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IServiceCollection UseEntityFrameworkCoreSqlite<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TContext,
             TUser,
@@ -375,6 +400,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> or <paramref name="context"/> is null.</exception>
         [SuppressMessage(
             "Design",
             "SST2307",
@@ -408,19 +434,20 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with a SQLite provider and ASP.NET Core Identity using the specified DbContext and user type.</summary>
-        /// <remarks>This method registers the specified DbContext with a SQLite provider and configures ASP.NET
-        /// Core Identity to use Entity Framework Core stores. It is typically called during application startup to enable
-        /// authentication and data access using SQLite.</remarks>
         /// <typeparam name="TContext">The type of the DbContext to use for Entity Framework Core operations.</typeparam>
         /// <typeparam name="TUser">The type representing the user entity for ASP.NET Core Identity.</typeparam>
         /// <param name="context">The WebHostBuilderContext containing application configuration and environment information.</param>
         /// <param name="connectionStringName">The name of the connection string in the configuration to use for the SQLite database. Cannot be null or
         /// whitespace.</param>
         /// <returns>The IServiceCollection instance configured for SQLite and Identity.</returns>
+        /// <remarks>This method registers the specified DbContext with a SQLite provider and configures ASP.NET
+        /// Core Identity to use Entity Framework Core stores. It is typically called during application startup to enable
+        /// authentication and data access using SQLite.</remarks>
         [SuppressMessage(
             "Design",
             "SST2307",
             Justification = "Explicit Identity types preserve the public overload signatures released in version 4.1.0.")]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IServiceCollection UseEntityFrameworkCoreSqlite<
             [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] TContext,
             TUser>(
@@ -442,6 +469,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The IServiceCollection instance with Entity Framework Core and Identity services configured for SQLite.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> or <paramref name="context"/> is null.</exception>
         [SuppressMessage(
             "Design",
             "SST2307",
@@ -472,9 +500,6 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with a SQLite provider and caller-provided Identity services.</summary>
-        /// <remarks>This method registers the DbContext with the SQLite provider and configures ASP.NET Core
-        /// Identity using the supplied callback. It is typically called during application startup to enable
-        /// authentication and authorization using SQLite as the backing store.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <param name="context">The web host builder context containing configuration and environment information. Cannot be null.</param>
         /// <param name="connectionStringName">The name of the connection string in the configuration to use for the SQLite database. Cannot be null or
@@ -482,6 +507,10 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="contextFactory">Creates the context instance from the service provider and typed context options.</param>
         /// <param name="configureIdentity">Configures Identity services and returns the Identity builder to attach Entity Framework stores to.</param>
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
+        /// <remarks>This method registers the DbContext with the SQLite provider and configures ASP.NET Core
+        /// Identity using the supplied callback. It is typically called during application startup to enable
+        /// authentication and authorization using SQLite as the backing store.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IServiceCollection UseEntityFrameworkCoreSqlite<TContext>(
             WebHostBuilderContext context,
             string connectionStringName,
@@ -505,6 +534,8 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> or <paramref name="context"/> or <paramref name="contextFactory"/>
+        /// or <paramref name="configureIdentity"/> is null.</exception>
         public IServiceCollection UseEntityFrameworkCoreSqlite<TContext>(
             WebHostBuilderContext context,
             string connectionStringName,
@@ -529,14 +560,15 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with SQLite for the specified DbContext without ASP.NET Core Identity.</summary>
-        /// <remarks>Use this method when you need Entity Framework Core with SQLite but do not require
-        /// ASP.NET Core Identity services. This is useful for applications that handle authentication externally or
-        /// do not need user management.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <param name="configuration">The configuration instance containing the connection string. Cannot be null.</param>
         /// <param name="connectionStringName">The name of the connection string in the configuration. Cannot be null or whitespace.</param>
         /// <param name="contextFactory">Creates the context instance from the service provider and typed context options.</param>
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
+        /// <remarks>Use this method when you need Entity Framework Core with SQLite but do not require
+        /// ASP.NET Core Identity services. This is useful for applications that handle authentication externally or
+        /// do not need user management.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IServiceCollection AddSqliteDbContext<TContext>(
             IConfiguration configuration,
             string connectionStringName,
@@ -557,6 +589,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionStringName is null or consists only of white-space characters.</exception>
         /// <exception cref="InvalidOperationException">Thrown if the specified connection string is not found in the configuration.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> or <paramref name="configuration"/> or <paramref name="contextFactory"/> is null.</exception>
         public IServiceCollection AddSqliteDbContext<TContext>(
             IConfiguration configuration,
             string connectionStringName,
@@ -577,13 +610,14 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
 
         /// <summary>Configures Entity Framework Core with SQLite for the specified DbContext using a direct connection string.</summary>
-        /// <remarks>Use this overload when you have a connection string available directly rather than from
-        /// configuration. This is useful for testing scenarios or when connection strings are obtained from
-        /// other sources such as environment variables or secret managers.</remarks>
         /// <typeparam name="TContext">The type of the Entity Framework Core DbContext to use for data access.</typeparam>
         /// <param name="connectionString">The SQLite connection string. Cannot be null or whitespace.</param>
         /// <param name="contextFactory">Creates the context instance from the service provider and typed context options.</param>
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
+        /// <remarks>Use this overload when you have a connection string available directly rather than from
+        /// configuration. This is useful for testing scenarios or when connection strings are obtained from
+        /// other sources such as environment variables or secret managers.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IServiceCollection AddSqliteDbContextWithConnectionString<TContext>(
             string connectionString,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory)
@@ -600,6 +634,7 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         /// <param name="serviceLifetime">The lifetime with which to register the DbContext service.</param>
         /// <returns>The same IServiceCollection instance so that additional calls can be chained.</returns>
         /// <exception cref="ArgumentException">Thrown if connectionString is null or consists only of white-space characters.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="services"/> or <paramref name="contextFactory"/> is null.</exception>
         public IServiceCollection AddSqliteDbContextWithConnectionString<TContext>(
             string connectionString,
             Func<IServiceProvider, DbContextOptions<TContext>, TContext> contextFactory,
@@ -616,33 +651,31 @@ public static class HostBuilderEntityFrameworkCoreExtensions
         }
     }
 
-    /// <summary>Creates a SQLite connection string for an in-memory database.</summary>
-    /// <remarks>In-memory SQLite databases are useful for testing scenarios where you need a fast,
-    /// isolated database that doesn't persist to disk. Note that in-memory databases only persist
-    /// as long as the connection remains open.</remarks>
-    /// <returns>A SQLite connection string for an in-memory database.</returns>
-    public static string CreateInMemoryConnectionString() =>
-        CreateInMemoryConnectionString(null);
-
-    /// <summary>Creates a SQLite connection string for a named in-memory database.</summary>
-    /// <param name="databaseName">The in-memory database name, or null to use an isolated in-memory database.</param>
-    /// <returns>A SQLite connection string for an in-memory database.</returns>
-    public static string CreateInMemoryConnectionString(string? databaseName) =>
-        string.IsNullOrWhiteSpace(databaseName)
-            ? "DataSource=:memory:"
-            : $"DataSource={databaseName};Mode=Memory;Cache=Shared";
-
-    /// <summary>Creates a SQLite connection string for a file-based database.</summary>
-    /// <remarks>Use this helper to create properly formatted SQLite connection strings for
-    /// file-based databases. The path can be absolute or relative.</remarks>
-    /// <param name="filePath">The path to the SQLite database file. Cannot be null or whitespace.</param>
-    /// <returns>A SQLite connection string for the specified file.</returns>
-    /// <exception cref="ArgumentException">Thrown if filePath is null or consists only of white-space characters.</exception>
-    public static string CreateFileConnectionString(string filePath)
+    /// <summary>Provides a connection string factory for a SQLite database file path.</summary>
+    /// <param name="filePath">The absolute or relative database path.</param>
+    extension(string filePath)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        /// <summary>Creates a SQLite connection string for a file-based database.</summary>
+        /// <returns>A SQLite connection string for the specified file.</returns>
+        /// <exception cref="ArgumentException">Thrown when the path is null or whitespace.</exception>
+        public string CreateFileConnectionString()
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
 
-        return $"DataSource={filePath}";
+            return $"DataSource={filePath}";
+        }
+    }
+
+    /// <summary>Provides a connection string factory for a SQLite in-memory database name.</summary>
+    /// <param name="databaseName">The in-memory database name, or null to use an isolated in-memory database.</param>
+    extension(string? databaseName)
+    {
+        /// <summary>Creates a SQLite connection string for an in-memory database.</summary>
+        /// <returns>A SQLite connection string for an in-memory database.</returns>
+        public string CreateInMemoryConnectionString() =>
+            string.IsNullOrWhiteSpace(databaseName)
+                ? "DataSource=:memory:"
+                : $"DataSource={databaseName};Mode=Memory;Cache=Shared";
     }
 
     /// <summary>Registers SQLite options and a typed context factory without overriding existing context registrations.</summary>

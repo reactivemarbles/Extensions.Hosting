@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
@@ -15,13 +17,14 @@ namespace ReactiveMarbles.Extensions.Hosting.Plugins;
 #endif
 
 /// <summary>Provides a base implementation for a hosted service with support for resource cleanup, logging, and application lifetime events.</summary>
+/// <typeparam name="T">The type representing the hosted service. Used for logging and identification purposes.</typeparam>
+/// <param name="logger">The logger instance used to record diagnostic and operational information for the hosted service. Cannot be null.</param>
+/// <param name="hostApplicationLifetime">The application lifetime manager used to register callbacks for application start and stop events. Cannot be null.</param>
 /// <remarks>This base class integrates with the application's lifetime events to manage service startup,
 /// shutdown, and resource disposal. It is intended to be inherited by services that require coordinated startup and
 /// cleanup logic. The class is thread-safe for typical usage scenarios. Derived classes can override the OnStarted,
 /// OnStopping, and OnStopped methods to implement custom behavior during the service lifecycle.</remarks>
-/// <typeparam name="T">The type representing the hosted service. Used for logging and identification purposes.</typeparam>
-/// <param name="logger">The logger instance used to record diagnostic and operational information for the hosted service. Cannot be null.</param>
-/// <param name="hostApplicationLifetime">The application lifetime manager used to register callbacks for application start and stop events. Cannot be null.</param>
+[DebuggerDisplay("{_serviceName,nq}, Disposed = {IsDisposed}")]
 public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime hostApplicationLifetime) : IHostedService, ReactiveUI.Primitives.Disposables.IsDisposed
 {
     /// <summary>Logs that the hosted service started.</summary>
@@ -44,7 +47,7 @@ public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime ho
     private static readonly string _serviceName = typeof(T).Name;
 
     /// <summary>Stores the disposed value.</summary>
-    private bool _disposedValue;
+    private int _disposedValue;
 
     /// <summary>Gets the collection of disposables that are cleaned up when the owning object is disposed.</summary>
     /// <remarks>Use this property to register resources or subscriptions that should be disposed together
@@ -61,9 +64,11 @@ public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime ho
     /// <inheritdoc />
     public Task StartAsync(CancellationToken cancellationToken)
     {
+        // OnStarted overrides can use ambient values from the registering host.
         _ = hostApplicationLifetime.ApplicationStarted.Register(
             static state => ((HostedServiceBase<T>)state!).OnApplicationStarted(),
-            this);
+            this,
+            useSynchronizationContext: false);
         _ = hostApplicationLifetime.ApplicationStopping.Register(OnStopping);
         _ = hostApplicationLifetime.ApplicationStopped.Register(OnStopped);
 
@@ -71,6 +76,7 @@ public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime ho
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Task StopAsync(CancellationToken cancellationToken) =>
         Task.CompletedTask;
 
@@ -83,9 +89,9 @@ public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime ho
     }
 
     /// <summary>Invoked when the associated process or service has started.</summary>
+    /// <returns>A task that represents the asynchronous operation. The default implementation returns a completed task.</returns>
     /// <remarks>Override this method to perform custom actions when the process or service starts. This
     /// method is called after the start operation has been initiated.</remarks>
-    /// <returns>A task that represents the asynchronous operation. The default implementation returns a completed task.</returns>
     public virtual Task OnStarted() => Task.CompletedTask;
 
     /// <summary>Performs tasks required when the service is stopping, such as releasing resources and logging shutdown information.</summary>
@@ -107,17 +113,12 @@ public class HostedServiceBase<T>(ILogger<T> logger, IHostApplicationLifetime ho
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        if (_disposedValue)
+        if (Interlocked.Exchange(ref _disposedValue, 1) != 0 || !disposing)
         {
             return;
         }
 
-        if (disposing)
-        {
-            CleanUp.Dispose();
-        }
-
-        _disposedValue = true;
+        CleanUp.Dispose();
     }
 
     /// <summary>Runs the started callback and logs any exception without surfacing it on the lifetime callback.</summary>

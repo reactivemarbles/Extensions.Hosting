@@ -14,8 +14,8 @@ namespace ReactiveMarbles.Extensions.Hosting.Avalonia;
 public interface IAvaloniaService
 {
     /// <summary>Initializes the application with the specified configuration settings.</summary>
+    /// <param name="application">The application instance that contains the configuration settings to be applied during initialization.</param>
     /// <remarks>This method must be called before any other operations on the application to ensure it is
     /// properly configured.</remarks>
-    /// <param name="application">The application instance that contains the configuration settings to be applied during initialization.</param>
     void Initialize(Application application);
 }

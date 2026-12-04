@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Controls.Hosting;
 using Microsoft.Maui.Hosting;
@@ -21,12 +22,12 @@ public static class MauiBuilderExtensions
     extension(IMauiBuilder mauiBuilder)
     {
         /// <summary>Registers a page type as a singleton in the MAUI application's dependency injection container.</summary>
-        /// <remarks>Use this method to ensure that only a single instance of the specified page type is created
-        /// and used throughout the application's lifetime. This is useful for pages that should maintain state or resources
-        /// across the application.</remarks>
         /// <param name="pageType">The type of the page to register. Must inherit from Page.</param>
         /// <returns>The same IMauiBuilder instance for method chaining, or null if the input was null.</returns>
         /// <exception cref="ArgumentException">Thrown if <paramref name="pageType"/> does not inherit from <see cref="Page"/>.</exception>
+        /// <remarks>Use this method to ensure that only a single instance of the specified page type is created
+        /// and used throughout the application's lifetime. This is useful for pages that should maintain state or resources
+        /// across the application.</remarks>
         public IMauiBuilder? AddSingletonPage(Type pageType)
         {
             if (mauiBuilder is null)
@@ -43,6 +44,7 @@ public static class MauiBuilderExtensions
         /// <typeparam name="TApplication">The type of the application to use. Must derive from <see cref="Application"/>.</typeparam>
         /// <param name="applicationFactory">The factory that creates the MAUI application.</param>
         /// <returns>The same <see cref="IMauiBuilder"/> instance, configured to use the specified application type.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IMauiBuilder UseMauiApp<TApplication>(Func<IServiceProvider, TApplication> applicationFactory)
             where TApplication : Application =>
             mauiBuilder.UseMauiApp(applicationFactory, null);
@@ -80,6 +82,7 @@ public static class MauiBuilderExtensions
         /// <typeparam name="TApplication">The type of the application to use. Must derive from Application.</typeparam>
         /// <param name="currentApplication">The application instance to use as the root of the Maui app. Cannot be null.</param>
         /// <returns>The same IMauiBuilder instance for chaining further configuration.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IMauiBuilder UseMauiApp<TApplication>(TApplication currentApplication)
             where TApplication : Application =>
             mauiBuilder.UseMauiApp(currentApplication, null);
@@ -89,6 +92,7 @@ public static class MauiBuilderExtensions
         /// <param name="currentApplication">The application instance to use as the root of the MAUI app. Cannot be null.</param>
         /// <param name="configureMauiApp">A delegate to further configure the Maui app builder.</param>
         /// <returns>The same IMauiBuilder instance for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="mauiBuilder"/> or <paramref name="currentApplication"/> is null.</exception>
         public IMauiBuilder UseMauiApp<TApplication>(
             TApplication currentApplication,
             Action<MauiAppBuilder>? configureMauiApp)
@@ -114,12 +118,13 @@ public static class MauiBuilderExtensions
         }
 
         /// <summary>Configures the application context by specifying an action to be invoked with the application's <see cref="IMauiContext"/> during app startup.</summary>
-        /// <remarks>Use this method to customize the application's context, such as registering services or
-        /// modifying context-specific settings before the app is fully built. This method supports method
-        /// chaining.</remarks>
         /// <param name="configureAction">An action to perform additional configuration on the application's <see cref="IMauiContext"/>. Can be <see
         /// langword="null"/> to clear any existing configuration.</param>
         /// <returns>The <see cref="IMauiBuilder"/> instance for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="mauiBuilder"/> is null.</exception>
+        /// <remarks>Use this method to customize the application's context, such as registering services or
+        /// modifying context-specific settings before the app is fully built. This method supports method
+        /// chaining.</remarks>
         public IMauiBuilder ConfigureContext(Action<IMauiContext> configureAction)
         {
             _ = mauiBuilder ?? throw new ArgumentNullException(nameof(mauiBuilder));

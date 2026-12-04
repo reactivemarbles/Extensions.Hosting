@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 
@@ -14,6 +15,7 @@ namespace ReactiveMarbles.Extensions.Hosting.Plugins.Internals;
 
 /// <summary>Provides methods for resolving the paths of managed assemblies and unmanaged DLLs relative to a specified plugin directory.</summary>
 /// <param name="pluginPath">The absolute path to the root directory containing the plugin and its dependencies. Cannot be null or empty.</param>
+[DebuggerDisplay("Plugin directory = {_pluginPath,nq}")]
 public sealed class AssemblyDependencyResolver(string pluginPath)
 {
     /// <summary>Stores the plugin path value.</summary>

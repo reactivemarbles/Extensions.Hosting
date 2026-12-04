@@ -14,5 +14,5 @@ public enum TestOrder
     Medium = 50,
 
     /// <summary>High priority.</summary>
-    High = 100
+    High = 100,
 }

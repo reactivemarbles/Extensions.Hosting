@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Maui.Controls;
@@ -23,12 +24,12 @@ public static class HostBuilderMauiExtensions
     private const string MauiContextKey = nameof(MauiContext);
 
     /// <summary>Attempts to retrieve an existing IMauiContext instance from the specified property dictionary.</summary>
-    /// <remarks>If the IMauiContext is not present in the dictionary, this method creates a new instance,
-    /// assigns it to the out parameter, and adds it to the dictionary for future retrieval.</remarks>
     /// <param name="properties">The property dictionary used to store the context.</param>
     /// <param name="mauiContext">When this method returns, contains the IMauiContext instance retrieved from the dictionary if found; otherwise,
     /// a new IMauiContext instance.</param>
     /// <returns>true if an existing IMauiContext was found in the dictionary; otherwise, false.</returns>
+    /// <remarks>If the IMauiContext is not present in the dictionary, this method creates a new instance,
+    /// assigns it to the out parameter, and adds it to the dictionary for future retrieval.</remarks>
     private static bool TryRetrieveMauiContext(IDictionary<object, object> properties, out IMauiContext mauiContext)
     {
         if (properties.TryGetValue(MauiContextKey, out var mauiContextAsObject))
@@ -114,10 +115,11 @@ public static class HostBuilderMauiExtensions
     extension(IHostApplicationBuilder hostBuilder)
     {
         /// <summary>Enables the MAUI-specific application lifetime integration for the specified host builder.</summary>
+        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         /// <remarks>This method configures the host builder to use the MAUI application lifetime, which manages
         /// the application's startup and shutdown events in a manner compatible with .NET MAUI. Call this method when
         /// building a MAUI app to ensure correct lifetime management.</remarks>
-        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
         public IHostApplicationBuilder UseMauiLifetime()
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -128,11 +130,12 @@ public static class HostBuilderMauiExtensions
         }
 
         /// <summary>Configures the .NET MAUI services and application types for the specified host builder.</summary>
+        /// <returns>The same host builder instance, configured with .NET MAUI services and application types.</returns>
         /// <remarks>This method should be called during application startup to ensure that all required MAUI
         /// services and application types are registered with the dependency injection container. If an existing
         /// Application instance is available, it will be registered; otherwise, the Application type will be registered for
         /// instantiation by the container.</remarks>
-        /// <returns>The same host builder instance, configured with .NET MAUI services and application types.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder ConfigureMaui() =>
             hostBuilder.ConfigureMaui(null);
 
@@ -140,6 +143,7 @@ public static class HostBuilderMauiExtensions
         /// <param name="configureDelegate">A delegate to further configure the MAUI builder before services are registered.</param>
         /// <returns>The same host builder instance, configured with .NET MAUI services and application types.</returns>
         /// <exception cref="ArgumentException">Thrown if the registered Application type does not inherit from Microsoft.Maui.Controls.Application.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostApplicationBuilder ConfigureMaui(Action<IMauiBuilder>? configureDelegate)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -162,13 +166,13 @@ public static class HostBuilderMauiExtensions
         }
 
         /// <summary>Configures the specified host builder to use a custom shell page as the application's main navigation shell.</summary>
-        /// <remarks>This method registers the specified shell page type as a singleton and sets it as the root
-        /// navigation shell for the application. Use this method to customize the application's navigation structure by
-        /// providing your own implementation of IMauiShell.</remarks>
         /// <param name="shellType">The type of the shell page to use as the application's main navigation shell. Must implement the IMauiShell
         /// interface and derive from Page.</param>
         /// <returns>The same IHostApplicationBuilder instance, enabling further configuration.</returns>
         /// <exception cref="ArgumentException">Thrown if <paramref name="shellType"/> does not inherit from <see cref="Page"/> or implement <see cref="IMauiShell"/>.</exception>
+        /// <remarks>This method registers the specified shell page type as a singleton and sets it as the root
+        /// navigation shell for the application. Use this method to customize the application's navigation structure by
+        /// providing your own implementation of IMauiShell.</remarks>
         public IHostApplicationBuilder ConfigureMauiShell(Type shellType)
         {
             ValidateMauiShellType(shellType);
@@ -181,11 +185,12 @@ public static class HostBuilderMauiExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures the host builder to use the .NET MAUI application lifetime, enabling integration with the MAUI app lifecycle.</summary>
+        /// <returns>The same instance of <see cref="IHostBuilder"/> with MAUI lifetime services configured, or <see
+        /// langword="null"/> if <paramref name="hostBuilder"/> is null.</returns>
         /// <remarks>Call this method during host configuration to ensure that the application's lifetime is
         /// managed according to .NET MAUI conventions. This is typically required for MAUI apps to handle startup and
         /// shutdown events correctly.</remarks>
-        /// <returns>The same instance of <see cref="IHostBuilder"/> with MAUI lifetime services configured, or <see
-        /// langword="null"/> if <paramref name="hostBuilder"/> is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? UseMauiLifetime() =>
             hostBuilder?.ConfigureServices((context, services) =>
             {
@@ -194,11 +199,12 @@ public static class HostBuilderMauiExtensions
             });
 
         /// <summary>Configures the .NET MAUI application and related services for the specified host builder.</summary>
+        /// <returns>The same instance of <see cref="IHostBuilder"/> with .NET MAUI services and configuration applied.</returns>
         /// <remarks>Call this method to add .NET MAUI support to a generic host builder, enabling dependency
         /// injection and service registration for MAUI applications. This method should be called before building the host.
         /// If an application type is registered, it must inherit from <see
         /// cref="Microsoft.Maui.Controls.Application"/>.</remarks>
-        /// <returns>The same instance of <see cref="IHostBuilder"/> with .NET MAUI services and configuration applied.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder ConfigureMaui() =>
             hostBuilder.ConfigureMaui(null);
 
@@ -208,6 +214,7 @@ public static class HostBuilderMauiExtensions
         /// further chaining of host builder configuration methods.</returns>
         /// <exception cref="ArgumentException">Thrown if the application type registered via <paramref name="configureDelegate"/> does not inherit from <see
         /// cref="Microsoft.Maui.Controls.Application"/>.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostBuilder ConfigureMaui(Action<IMauiBuilder>? configureDelegate)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -241,13 +248,13 @@ public static class HostBuilderMauiExtensions
         }
 
         /// <summary>Configures the specified host builder to use a singleton instance of the specified shell page type as the application's main shell.</summary>
-        /// <remarks>This method registers the specified shell page type as a singleton in the dependency
-        /// injection container, enabling it to serve as the application's main navigation shell. Use this method during
-        /// application startup to set up the shell for a .NET MAUI app.</remarks>
         /// <param name="shellType">The type of the shell page to use as the application's main shell. Must implement the IMauiShell interface and
         /// derive from Page.</param>
         /// <returns>The configured host builder instance, or null if the input host builder is null.</returns>
         /// <exception cref="ArgumentException">Thrown if <paramref name="shellType"/> does not inherit from <see cref="Page"/> or implement <see cref="IMauiShell"/>.</exception>
+        /// <remarks>This method registers the specified shell page type as a singleton in the dependency
+        /// injection container, enabling it to serve as the application's main navigation shell. Use this method during
+        /// application startup to set up the shell for a .NET MAUI app.</remarks>
         public IHostBuilder? ConfigureMauiShell(Type shellType)
         {
             if (hostBuilder is null)

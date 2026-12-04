@@ -11,6 +11,30 @@ namespace Extensions.Hosting.DataLogging.Tests;
 /// <summary>Verifies that structured message fields reach Log4Net appenders.</summary>
 public class StructuredLoggingTests
 {
+    /// <summary>Verifies both structured array scope types preserve value conversion and merge order.</summary>
+    /// <returns>A task representing the test.</returns>
+    [Test]
+    public async Task ArrayScopes_MergeValuesInScopeOrder()
+    {
+        const string routeKey = "route";
+        const decimal outerRoute = 1.5M;
+        KeyValuePair<string, object?>[] outerProperties = [new(routeKey, outerRoute), new("missing", null)];
+        KeyValuePair<string, string>[] innerProperties = [new(routeKey, "west")];
+        var scopes = new LoggerExternalScopeProvider();
+        using var outerScope = scopes.Push(outerProperties);
+        using var innerScope = scopes.Push(innerProperties);
+        var candidate = new MessageCandidate<string>(LogLevel.Information, default, "message", null, static (state, _) => state);
+        var options = new Log4NetProviderOptions { LogLevelTranslator = new Log4NetLogLevelTranslator() };
+        var factory = new Log4NetLoggingEventFactory();
+        var logger = LogManager.GetLogger(nameof(StructuredLoggingTests)).Logger;
+
+        var loggingEvent = factory.CreateLoggingEvent(in candidate, logger, options, scopes);
+
+        await Assert.That(loggingEvent).IsNotNull();
+        await Assert.That(loggingEvent!.Properties[routeKey]).IsEqualTo("1.5 west");
+        await Assert.That(loggingEvent.Properties["missing"]).IsEqualTo(string.Empty);
+    }
+
     /// <summary>Verifies message templates preserve typed fields and their original format.</summary>
     /// <returns>A task representing the test.</returns>
     [Test]

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -218,6 +219,7 @@ public class MauiHostedServiceTests
 
         /// <summary>Initializes a new instance of the <see cref="TestDispatcher"/> class.</summary>
         /// <param name="dispatch">The callback used to implement dispatch behavior.</param>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="dispatch"/> is null.</exception>
         public TestDispatcher(Func<Action, bool> dispatch) =>
             _dispatch = dispatch ?? throw new ArgumentNullException(nameof(dispatch));
 
@@ -225,6 +227,7 @@ public class MauiHostedServiceTests
         public bool IsDispatchRequired => true;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool Dispatch(Action action) =>
             _dispatch(action);
 

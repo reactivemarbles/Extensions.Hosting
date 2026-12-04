@@ -7,16 +7,16 @@
     <MauiNet10PackageVersion>10.0.130</MauiNet10PackageVersion>
     <MauiNet11PackageVersion>11.0.10</MauiNet11PackageVersion>
     <ReactiveUIPackageVersion>28.1.0</ReactiveUIPackageVersion>
-    <RoslynAnalysersVersion>5.2.0</RoslynAnalysersVersion>
+    <RoslynAnalysersVersion>5.3.0</RoslynAnalysersVersion>
     <PrimitivesVersion>10.4.0</PrimitivesVersion>
-    <Net10BuildToolsVersion>18.12.2</Net10BuildToolsVersion>
+    <Net10BuildToolsVersion>18.0.2</Net10BuildToolsVersion>
     <Net11BuildToolsVersion>18.12.2</Net11BuildToolsVersion>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageVersion Include="Avalonia" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
-    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
     <PackageVersion Include="CP.Nuke.BuildTools" Version="3.0.2" />
     <PackageVersion Include="log4net" Version="3.6.0" />
@@ -58,7 +58,7 @@
     <PackageVersion Include="PerformanceSharp.Analyzers" Version="$(RoslynAnalysersVersion)" />
     <PackageVersion Include="SecuritySharp.Analyzers" Version="$(RoslynAnalysersVersion)" />
     <PackageVersion Include="Tmds.DBus.Protocol" Version="0.95.2" />
-    <PackageVersion Include="TUnit" Version="1.90.1" />
+    <PackageVersion Include="TUnit" Version="1.90.3" />
     <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
   </ItemGroup>
 

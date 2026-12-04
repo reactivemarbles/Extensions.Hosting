@@ -182,6 +182,7 @@ public class PluginServiceBranchCoverageTests
         public CancellationToken ApplicationStopped => _applicationStopped.Token;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void StopApplication() => _applicationStopping.Cancel();
 
         /// <inheritdoc />

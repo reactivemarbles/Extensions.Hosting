@@ -4,6 +4,9 @@
 
 extern alias Sqlite;
 extern alias SqlServer;
+
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using SqlServerExtensions = SqlServer::ReactiveMarbles.Extensions.Hosting.Identity.EntityFrameworkCore.HostBuilderEntityFrameworkCoreExtensions;
 using SqliteExtensions = Sqlite::ReactiveMarbles.Extensions.Hosting.Identity.EntityFrameworkCore.HostBuilderEntityFrameworkCoreExtensions;
 
@@ -936,6 +939,7 @@ public class EntityFrameworkCoreExtensionsTests
 
     /// <summary>Creates configuration containing the test connection string.</summary>
     /// <returns>The configuration.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static IConfiguration CreateConfiguration() => new ConfigurationBuilder()
         .AddInMemoryCollection(
         [
@@ -957,12 +961,14 @@ public class EntityFrameworkCoreExtensionsTests
 
     /// <summary>Creates a web-host builder that selects an ephemeral local port.</summary>
     /// <returns>The configured host builder.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static IHostBuilder CreateWebHostBuilder() => Host.CreateDefaultBuilder()
         .ConfigureWebHostDefaults(static builder => builder.UseUrls(EphemeralWebHostUrl));
 
     /// <summary>Sends a request to the active web host.</summary>
     /// <param name="host">The started host.</param>
     /// <returns>true when the host successfully responds.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the web host has no listening address.</exception>
     private static async Task<bool> SendRequestAsync(IHost host)
     {
         ArgumentNullException.ThrowIfNull(host);
@@ -1034,6 +1040,7 @@ public class EntityFrameworkCoreExtensionsTests
     public sealed class TestRole : IdentityRole;
 
     /// <summary>Marks web-host service registration.</summary>
+    [DebuggerDisplay("Registered = {IsRegistered}")]
     public sealed class WebHostMarker
     {
         /// <summary>Gets a marker value.</summary>

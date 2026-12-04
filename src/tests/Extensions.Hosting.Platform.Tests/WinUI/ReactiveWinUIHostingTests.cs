@@ -54,7 +54,7 @@ public class ReactiveWinUIHostingTests
     [Test]
     public async Task MapSplatLocator_WithNullHost_InvokesFactoryWithNullProvider()
     {
-        IServiceProvider? factoryProvider = new object() as IServiceProvider;
+        var factoryProvider = new object() as IServiceProvider;
 
         var result = ((IHost)null!).MapSplatLocator(provider => factoryProvider = provider);
 

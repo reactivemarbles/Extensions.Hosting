@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
@@ -244,6 +245,7 @@ public sealed class WpfHostingCoverageTests
     }
 
     /// <summary>Provides a writable test implementation of <see cref="IWpfBuilder"/>.</summary>
+    [DebuggerDisplay("Application type = {ApplicationType}, Window count = {WindowTypes.Count}")]
     public sealed class RecordingWpfBuilder : IWpfBuilder
     {
         /// <inheritdoc />
