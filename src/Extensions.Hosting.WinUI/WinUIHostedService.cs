@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
@@ -15,6 +16,7 @@ namespace ReactiveMarbles.Extensions.Hosting.WinUI;
 /// <remarks>This service enables integration of a WinUI application with the .NET Generic Host, allowing the
 /// application to participate in the host's startup and shutdown processes. It is typically registered as a singleton
 /// in the application's dependency injection container.</remarks>
+[DebuggerDisplay("Running = {_winUIContext.IsRunning}, Lifetime linked = {_winUIContext.IsLifetimeLinked}")]
 public class WinUIHostedService : IHostedService
 {
     /// <summary>Logs when the WinUI application is stopping.</summary>
@@ -56,6 +58,7 @@ public class WinUIHostedService : IHostedService
     /// <param name="winUIThreadStarter">The component that starts the WinUI UI thread.</param>
     /// <param name="winUIContext">The context that provides access to the WinUI application's dispatcher and lifecycle management.</param>
     /// <param name="tryEnqueue">The callback that schedules work on the WinUI dispatcher, or <see langword="null"/> to use the context dispatcher.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="logger"/> or <paramref name="winUIThreadStarter"/> or <paramref name="winUIContext"/> is null.</exception>
     internal WinUIHostedService(ILogger<WinUIHostedService> logger, IUiThreadStarter winUIThreadStarter, IWinUIContext winUIContext, Func<Action, bool>? tryEnqueue)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));

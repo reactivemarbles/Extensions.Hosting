@@ -15,6 +15,7 @@ using ReactiveUI.Binding;
 namespace Extensions.Hosting.ReactiveAvalonia.Example;
 
 /// <summary>Represents the root view model for the sample NuGet browser application.</summary>
+[DebuggerDisplay("Search term = {SearchTerm,nq}")]
 public class AppViewModel : ReactiveObject
 {
     /// <summary>Gets the search debounce in milliseconds.</summary>
@@ -50,6 +51,7 @@ public class AppViewModel : ReactiveObject
     /// <param name="term">The search term.</param>
     /// <param name="token">The cancellation token.</param>
     /// <returns>The package detail view models that match the search term.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the package source cannot be searched.</exception>
     private static async Task<IEnumerable<NugetDetailsViewModel>> SearchNuGetPackages(string term, CancellationToken token)
     {
         var providers = new List<Lazy<INuGetResourceProvider>>(Repository.Provider.GetCoreV3());

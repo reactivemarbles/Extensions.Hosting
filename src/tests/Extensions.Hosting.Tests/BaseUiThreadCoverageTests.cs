@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.UiThread;
@@ -288,12 +289,15 @@ public class BaseUiThreadCoverageTests
         public bool IsRunning { get; set; }
 
         /// <summary>Releases a blocked pre-UI initialization.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ContinuePreUiThreadStart() => _continuePreUiThreadStart.Set();
 
         /// <summary>Waits for permission to finish pre-UI initialization.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void WaitForPreUiThreadStartContinuation() => _continuePreUiThreadStart.Wait();
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Dispose() => _continuePreUiThreadStart.Dispose();
     }
 
@@ -337,9 +341,11 @@ public class BaseUiThreadCoverageTests
         public IServiceProvider CapturedServiceProvider => ServiceProvider;
 
         /// <summary>Invokes the protected application-exit handler.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ExitApplication() => HandleApplicationExit();
 
         /// <summary>Invokes disposal without managed resource cleanup.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void DisposeUnmanagedResources() => Dispose(disposing: false);
 
         /// <inheritdoc />
@@ -389,9 +395,11 @@ public class BaseUiThreadCoverageTests
         public int StopApplicationCallCount { get; private set; }
 
         /// <summary>Triggers the application-stopping token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStopping() => _applicationStopping.Cancel();
 
         /// <summary>Triggers the application-stopped token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStopped() => _applicationStopped.Cancel();
 
         /// <inheritdoc />

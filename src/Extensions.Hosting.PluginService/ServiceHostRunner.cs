@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -31,24 +32,19 @@ internal sealed class ServiceHostRunner
 
     /// <summary>Initializes a new instance of the <see cref="ServiceHostRunner"/> class.</summary>
     /// <param name="runtime">The runtime used to run hosts.</param>
-    internal ServiceHostRunner(IServiceHostRuntime runtime)
-    {
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="runtime"/> is null.</exception>
+    internal ServiceHostRunner(IServiceHostRuntime runtime) =>
         _runtime = runtime ?? throw new ArgumentNullException(nameof(runtime));
-    }
 
     /// <summary>Creates and runs a host for the specified plugin type using the default host configuration.</summary>
     /// <param name="type">The type representing the plugin to host.</param>
     /// <param name="args">The command-line arguments.</param>
     /// <returns>A task that represents the host lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal Task Create(Type type, string[] args) =>
         Create(type, args, null, null, "ReactiveMarbles.Plugin", null);
 
     /// <summary>Creates and runs a host for the specified plugin type, configuring logging, services, and plugin discovery according to the provided parameters.</summary>
-    /// <remarks>This method sets up a .NET host with default configuration, logging, and plugin scanning
-    /// based on the specified parameters. It supports both service and console lifetimes, automatically selecting the
-    /// appropriate mode based on the execution context and command-line arguments. Plugins are discovered using the
-    /// provided namespace and runtime information. Additional host or host builder configuration can be supplied via
-    /// the optional delegates.</remarks>
     /// <param name="type">The type representing the plugin to host. Cannot be null.</param>
     /// <param name="args">The command-line arguments to use for host configuration and plugin startup.</param>
     /// <param name="hostBuilder">An optional delegate to further configure the <see cref="IHostBuilder"/> before building the host. If null, no
@@ -60,6 +56,11 @@ internal sealed class ServiceHostRunner
     /// plugin assembly location.</param>
     /// <returns>A task that represents the asynchronous operation of running the configured host.</returns>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="type"/> is null.</exception>
+    /// <remarks>This method sets up a .NET host with default configuration, logging, and plugin scanning
+    /// based on the specified parameters. It supports both service and console lifetimes, automatically selecting the
+    /// appropriate mode based on the execution context and command-line arguments. Plugins are discovered using the
+    /// provided namespace and runtime information. Additional host or host builder configuration can be supplied via
+    /// the optional delegates.</remarks>
     internal Task Create(
         Type type,
         string[] args,
@@ -103,15 +104,11 @@ internal sealed class ServiceHostRunner
     /// <param name="type">The application entry type.</param>
     /// <param name="args">The command-line arguments.</param>
     /// <returns>A task that represents the application lifetime.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal Task CreateApplication(Type type, string[] args) =>
         CreateApplication(type, args, null, null, "ReactiveMarbles.Plugin", null);
 
     /// <summary>Initializes and runs a plugin-based .NET application using the specified entry type and configuration.</summary>
-    /// <remarks>This method configures the application host, logging, plugin discovery, and lifetime
-    /// management based on the provided parameters. It supports both console and Windows service modes, automatically
-    /// selecting the appropriate lifetime based on the execution context and command-line arguments. Plugins are loaded
-    /// from directories determined by the specified or inferred runtime and namespace. Use the optional delegates to
-    /// customize host building and post-build configuration as needed.</remarks>
     /// <param name="type">The entry point type for the application. This type's assembly is used to determine the application location and
     /// plugin scanning context. Cannot be null.</param>
     /// <param name="args">The command-line arguments to pass to the application. Used for configuration and to determine the application
@@ -126,6 +123,11 @@ internal sealed class ServiceHostRunner
     /// <returns>A task that represents the asynchronous operation of running the application. The task completes when the
     /// application shuts down.</returns>
     /// <exception cref="ArgumentNullException">Thrown if <paramref name="type"/> is null.</exception>
+    /// <remarks>This method configures the application host, logging, plugin discovery, and lifetime
+    /// management based on the provided parameters. It supports both console and Windows service modes, automatically
+    /// selecting the appropriate lifetime based on the execution context and command-line arguments. Plugins are loaded
+    /// from directories determined by the specified or inferred runtime and namespace. Use the optional delegates to
+    /// customize host building and post-build configuration as needed.</remarks>
     internal Task CreateApplication(
         Type type,
         string[] args,
@@ -178,6 +180,7 @@ internal sealed class ServiceHostRunner
     /// <summary>Determines whether the current process should run as a service.</summary>
     /// <param name="args">The command-line arguments.</param>
     /// <returns>true when the host should run as a service; otherwise, false.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static bool IsServiceMode(string[] args) =>
         IsServiceMode(args, Debugger.IsAttached);
 
@@ -189,6 +192,7 @@ internal sealed class ServiceHostRunner
         !isDebuggerAttached && (args.Length == 0 || args[0].IndexOf("--console", StringComparison.InvariantCultureIgnoreCase) < 0);
 
     /// <summary>Sets the current directory to the executable directory.</summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static void SetCurrentDirectoryToProcessRoot() => Directory.SetCurrentDirectory(AppContext.BaseDirectory);
 
     /// <summary>Configures a host lifetime for service or console execution.</summary>
@@ -303,6 +307,7 @@ internal sealed class ServiceHostRunner
     /// <summary>Configures logging providers for the specified host builder.</summary>
     /// <param name="hostBuilder">The host builder to configure.</param>
     /// <returns>The configured host builder.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static IHostBuilder? ConfigureHostLogging(IHostBuilder? hostBuilder) =>
         hostBuilder?.ConfigureLogging(static (hostContext, configLogging) =>
         {
@@ -318,6 +323,7 @@ internal sealed class ServiceHostRunner
     /// <param name="hostBuilder">The host builder to configure.</param>
     /// <param name="args">The command-line arguments to include in the configuration.</param>
     /// <returns>The configured host builder.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static IHostBuilder? ConfigureHostConfiguration(IHostBuilder? hostBuilder, string[] args) =>
         hostBuilder?
             .ConfigureHostConfiguration(configHost =>

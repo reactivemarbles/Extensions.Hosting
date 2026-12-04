@@ -35,8 +35,7 @@ public class PluginScannerTests
     [Test]
     public async Task ByNamingConvention_FindsNoPlugin_ReturnsEmpty()
     {
-        var assembly = typeof(string).Assembly;
-        var plugins = PluginScanner.ByNamingConvention(assembly);
+        var plugins = PluginScanner.ByNamingConvention(typeof(string).Assembly);
         await Assert.That(plugins).IsNotNull();
         await Assert.That(TestEnumerable.ContainsAny(plugins)).IsFalse();
     }
@@ -56,8 +55,7 @@ public class PluginScannerTests
     [Test]
     public async Task ScanForPluginInstances_WithValidAssembly_ReturnsNonNullCollection()
     {
-        var assembly = typeof(PluginScannerTests).Assembly;
-        var plugins = PluginScanner.ScanForPluginInstances(assembly);
+        var plugins = PluginScanner.ScanForPluginInstances(typeof(PluginScannerTests).Assembly);
         await Assert.That(plugins).IsNotNull();
     }
 
@@ -66,8 +64,7 @@ public class PluginScannerTests
     [Test]
     public async Task ScanForPluginInstances_FindsTestPlugin()
     {
-        var assembly = typeof(TestPlugin).Assembly;
-        var plugins = TestEnumerable.Materialize(PluginScanner.ScanForPluginInstances(assembly));
+        var plugins = TestEnumerable.Materialize(PluginScanner.ScanForPluginInstances(typeof(TestPlugin).Assembly));
         await Assert.That(plugins.Count).IsGreaterThanOrEqualTo(1);
         await Assert.That(plugins.Exists(static p => p is TestPlugin)).IsTrue();
     }
@@ -77,8 +74,7 @@ public class PluginScannerTests
     [Test]
     public async Task ScanForPluginInstances_DoesNotIncludeAbstractPlugins()
     {
-        var assembly = typeof(AbstractTestPlugin).Assembly;
-        var plugins = TestEnumerable.Materialize(PluginScanner.ScanForPluginInstances(assembly));
+        var plugins = TestEnumerable.Materialize(PluginScanner.ScanForPluginInstances(typeof(AbstractTestPlugin).Assembly));
         await Assert.That(plugins.Exists(static p => p.GetType() == typeof(AbstractTestPlugin))).IsFalse();
     }
 

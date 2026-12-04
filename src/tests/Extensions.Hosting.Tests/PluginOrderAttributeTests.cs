@@ -60,8 +60,7 @@ public class PluginOrderAttributeTests
     [Test]
     public async Task Attribute_CanBeRetrievedFromClass()
     {
-        var type = typeof(OrderedTestPlugin);
-        var attribute = (PluginOrderAttribute?)System.Attribute.GetCustomAttribute(type, typeof(PluginOrderAttribute));
+        var attribute = (PluginOrderAttribute?)System.Attribute.GetCustomAttribute(typeof(OrderedTestPlugin), typeof(PluginOrderAttribute));
         await Assert.That(attribute).IsNotNull();
         await Assert.That(attribute!.Order).IsEqualTo(OrderedPluginOrder);
     }

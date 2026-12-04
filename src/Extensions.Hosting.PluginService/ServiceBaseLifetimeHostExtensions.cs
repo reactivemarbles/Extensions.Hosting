@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Hosting.Internal;
@@ -24,15 +25,16 @@ public static class ServiceBaseLifetimeHostExtensions
     {
         /// <summary>Runs the application as a Windows service without cancellation.</summary>
         /// <returns>A task that represents the service lifetime.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task RunAsServiceAsync() => hostBuilder.RunAsServiceAsync(CancellationToken.None);
 
         /// <summary>Runs the application as a Windows service using the specified host builder.</summary>
-        /// <remarks>This method configures the application to use Windows service lifetime management. It should
-        /// be called when running the application as a Windows service. If called in a non-Windows environment, the
-        /// behavior may differ.</remarks>
         /// <param name="cancellationToken">A cancellation token that can be used to request cancellation of the service run operation. The default value is
         /// <see cref="CancellationToken.None"/>.</param>
         /// <returns>A task that represents the lifetime of the running service. The task completes when the service stops.</returns>
+        /// <remarks>This method configures the application to use Windows service lifetime management. It should
+        /// be called when running the application as a Windows service. If called in a non-Windows environment, the
+        /// behavior may differ.</remarks>
         public Task RunAsServiceAsync(CancellationToken cancellationToken)
         {
             _ = UseServiceBaseLifetime((IHostApplicationBuilder)hostBuilder);
@@ -45,11 +47,11 @@ public static class ServiceBaseLifetimeHostExtensions
     extension(IHostApplicationBuilder hostBuilder)
     {
         /// <summary>Enables Windows Service lifetime management for the application, allowing it to be run as a Windows Service using ServiceBase.</summary>
+        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
         /// <remarks>This method configures the application to use <see cref="ServiceBaseLifetime"/>, which
         /// enables integration with Windows Service control events. Use this method when deploying the application as a
         /// Windows Service. This should not be used in environments where Windows Services are not supported.</remarks>
-        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
-        /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
         public IHostApplicationBuilder UseServiceBaseLifetime()
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -59,11 +61,11 @@ public static class ServiceBaseLifetimeHostExtensions
         }
 
         /// <summary>Configures the host to use a console lifetime, enabling the application to be controlled by console events such as Ctrl+C or SIGTERM.</summary>
+        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
         /// <remarks>This method registers <see cref="ConsoleLifetime"/> as the <see cref="IHostLifetime"/>
         /// implementation, allowing the application to respond to console signals for graceful shutdown. Use this method
         /// when building console applications that require proper handling of shutdown events.</remarks>
-        /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
-        /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
         public IHostApplicationBuilder UseConsoleLifetime()
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -78,21 +80,24 @@ public static class ServiceBaseLifetimeHostExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Enables Windows Service lifetime management for the host, allowing the application to be run as a Windows Service.</summary>
+        /// <returns>The same instance of <see cref="IHostBuilder"/> for chaining, or <see langword="null"/> if <paramref
+        /// name="hostBuilder"/> is null.</returns>
         /// <remarks>This method configures the host to use <see cref="ServiceBaseLifetime"/>, which enables
         /// integration with Windows Service control events. Use this method when deploying applications as Windows Services
         /// to ensure proper start and stop behavior.</remarks>
-        /// <returns>The same instance of <see cref="IHostBuilder"/> for chaining, or <see langword="null"/> if <paramref
-        /// name="hostBuilder"/> is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? UseServiceBaseLifetime() =>
             hostBuilder?.ConfigureServices(static services => _ = services.AddSingleton<IHostLifetime, ServiceBaseLifetime>());
 
         /// <summary>Runs the host as a Windows service without cancellation.</summary>
         /// <returns>A task that represents the service lifetime.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task RunAsServiceAsync() => hostBuilder.RunAsServiceAsync(CancellationToken.None);
 
         /// <summary>Runs the host as a Windows service using the specified cancellation token.</summary>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <returns>A task that represents the service lifetime.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task RunAsServiceAsync(CancellationToken cancellationToken) =>
             ServiceHost.RunAsync(hostBuilder.UseServiceBaseLifetime()!.Build(), cancellationToken);
     }

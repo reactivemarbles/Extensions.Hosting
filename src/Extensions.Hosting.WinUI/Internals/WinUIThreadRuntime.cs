@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Dispatching;
@@ -15,6 +17,7 @@ namespace ReactiveMarbles.Extensions.Hosting.WinUI.Internals;
 internal sealed class WinUIThreadRuntime : IWinUIThreadRuntime
 {
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void InitializeComWrappers() =>
         ComWrappersSupport.InitializeComWrappers();
 
@@ -31,14 +34,18 @@ internal sealed class WinUIThreadRuntime : IWinUIThreadRuntime
     }
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public Application GetApplication(IServiceProvider serviceProvider) =>
         serviceProvider.GetRequiredService<Application>();
 
     /// <inheritdoc />
-    public Window CreateWindow(IServiceProvider serviceProvider, Type windowType) =>
+    public Window CreateWindow(
+        IServiceProvider serviceProvider,
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type windowType) =>
         (Window)ActivatorUtilities.CreateInstance(serviceProvider, windowType);
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void ActivateWindow(Window window) =>
         window.Activate();
 }

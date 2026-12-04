@@ -2,9 +2,12 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+
 namespace ReactiveMarbles.Extensions.Hosting.UiThread;
 
 /// <inheritdoc />
+[DebuggerDisplay("Running = {IsRunning}, Lifetime linked = {IsLifetimeLinked}")]
 public class BaseUiContext : IUiContext
 {
     /// <inheritdoc />

@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.WinForms;
@@ -126,6 +127,7 @@ public sealed class ReactiveUiWinFormsExtensionsTests
         public TaskCompletionSource<bool> SchedulerIsBound { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Initialize() => SchedulerIsBound.SetResult(RxSchedulers.MainThreadScheduler is ControlSequencer);
     }
 }

@@ -2,12 +2,14 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveMarbles.Extensions.Hosting.Plugins;
 
 namespace Extensions.Hosting.Tests;
 
 /// <summary>An abstract plugin used to test that abstract classes are not discovered.</summary>
+[DebuggerDisplay("Configured = {WasConfigured}")]
 public abstract class AbstractTestPlugin : IPlugin
 {
     /// <summary>Gets a value indicating whether the plugin received host configuration.</summary>

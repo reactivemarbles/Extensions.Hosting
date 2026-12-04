@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using System.Windows.Forms;
 using ReactiveMarbles.Extensions.Hosting.WinForms;
 using FormsTimer = System.Windows.Forms.Timer;
@@ -9,6 +10,7 @@ using FormsTimer = System.Windows.Forms.Timer;
 namespace Extensions.Hosting.WinForms.Tests;
 
 /// <summary>Provides a shell that closes after the Windows Forms message loop starts.</summary>
+[DebuggerDisplay("Name = {Name,nq}, Visible = {Visible}")]
 public sealed class AutoClosingTestShell : Form, IWinFormsShell
 {
     /// <summary>Stores the delay before the test shell closes.</summary>

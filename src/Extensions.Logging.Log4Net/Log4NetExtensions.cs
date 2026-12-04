@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
@@ -17,12 +18,14 @@ public static class Log4NetExtensions
     {
         /// <summary>Adds the log4net.</summary>
         /// <returns>The <see cref="ILoggerFactory"/> with added Log4Net provider.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public ILoggerFactory AddLog4Net() =>
             factory.AddLog4Net(new Log4NetProviderOptions());
 
         /// <summary>Adds the log4net.</summary>
         /// <param name="log4NetConfigFile">The log4net Config File.</param>
         /// <returns>The <see cref="ILoggerFactory"/> after adding the log4net provider.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public ILoggerFactory AddLog4Net(string log4NetConfigFile) =>
             factory.AddLog4Net(log4NetConfigFile, false);
 
@@ -30,12 +33,14 @@ public static class Log4NetExtensions
         /// <param name="log4NetConfigFile">The log4 net configuration file.</param>
         /// <param name="watch">if set to <c>true</c> [watch].</param>
         /// <returns>The <see cref="ILoggerFactory"/> after adding the log4net provider.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public ILoggerFactory AddLog4Net(string log4NetConfigFile, bool watch) =>
             factory.AddLog4Net(new Log4NetProviderOptions(log4NetConfigFile, watch));
 
         /// <summary>Adds the log4net logging provider.</summary>
         /// <param name="options">The options for log4net provider.</param>
         /// <returns>The <see cref="ILoggerFactory"/> after adding the log4net provider.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="factory"/> is null.</exception>
         public ILoggerFactory AddLog4Net(Log4NetProviderOptions options)
         {
             _ = factory ?? throw new ArgumentNullException(nameof(factory));
@@ -79,10 +84,11 @@ public static class Log4NetExtensions
         }
 
         /// <summary>Adds a Log4Net-based logging provider to the specified logging builder.</summary>
-        /// <remarks>Use this method to enable Log4Net logging in an application's logging pipeline. This method
-        /// registers the Log4Net provider as a singleton service.</remarks>
         /// <param name="options">The options used to configure the Log4Net provider. Cannot be null.</param>
         /// <returns>The same instance of <see cref="ILoggingBuilder"/> for chaining.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="builder"/> is null.</exception>
+        /// <remarks>Use this method to enable Log4Net logging in an application's logging pipeline. This method
+        /// registers the Log4Net provider as a singleton service.</remarks>
         public ILoggingBuilder AddLog4Net(Log4NetProviderOptions options)
         {
             _ = builder ?? throw new ArgumentNullException(nameof(builder));

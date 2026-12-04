@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 
 namespace ReactiveMarbles.Extensions.Hosting.WinUI.Internals;
 
@@ -21,10 +22,12 @@ internal sealed class WinUIThreadStarter : IUiThreadStarter
 
     /// <summary>Initializes a new instance of the <see cref="WinUIThreadStarter"/> class.</summary>
     /// <param name="start">The action that starts the WinUI thread.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="start"/> is null.</exception>
     internal WinUIThreadStarter(Action start) =>
         _start = start ?? throw new ArgumentNullException(nameof(start));
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Start() =>
         _start();
 }

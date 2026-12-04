@@ -2,6 +2,8 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
@@ -89,6 +91,7 @@ public sealed class NativeWindowLifecycleTests
     /// <summary>Gets the Avalonia hosted service from a configured host.</summary>
     /// <param name="host">The host that owns the service.</param>
     /// <returns>The registered Avalonia hosted service.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the host has no Avalonia hosted service.</exception>
     private static AvaloniaHostedService GetAvaloniaHostedService(IHost host)
     {
         foreach (var service in host.Services.GetServices<IHostedService>())
@@ -170,6 +173,7 @@ public sealed class NativeWindowLifecycleTests
     public sealed class RecordingAvaloniaService(LifecycleSignals signals) : IAvaloniaService
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Initialize(Application application) =>
             Dispatcher.UIThread.Post(
                 static state =>
@@ -182,6 +186,7 @@ public sealed class NativeWindowLifecycleTests
     }
 
     /// <summary>Stores the application startup signal.</summary>
+    [DebuggerDisplay("Initialization = {Initialized.Task.Status}")]
     public sealed class LifecycleSignals
     {
         /// <summary>Gets the completion source for Avalonia service initialization.</summary>

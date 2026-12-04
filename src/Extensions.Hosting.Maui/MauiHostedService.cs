@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
@@ -15,6 +16,7 @@ namespace ReactiveMarbles.Extensions.Hosting.Maui;
 /// <remarks>This service enables integration of a MAUI application's startup and shutdown with the ASP.NET Core
 /// hosting model. It is typically used to coordinate application lifetime events between the MAUI UI thread and the
 /// host.</remarks>
+[DebuggerDisplay("Running = {_mauiContext.IsRunning}, Lifetime linked = {_mauiContext.IsLifetimeLinked}")]
 public class MauiHostedService : IHostedService
 {
     /// <summary>Logs when the MAUI application is stopping.</summary>
@@ -43,6 +45,7 @@ public class MauiHostedService : IHostedService
     /// <param name="logger">The logger used to record diagnostic messages and operational events for the hosted service.</param>
     /// <param name="mauiThreadStarter">The component that starts the MAUI UI thread.</param>
     /// <param name="mauiContext">The context that provides access to the MAUI application's services and dispatcher.</param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="logger"/> or <paramref name="mauiThreadStarter"/> or <paramref name="mauiContext"/> is null.</exception>
     internal MauiHostedService(ILogger<MauiHostedService> logger, IUiThreadStarter mauiThreadStarter, IMauiContext mauiContext)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));

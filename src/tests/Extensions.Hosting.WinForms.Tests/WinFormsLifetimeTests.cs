@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -132,6 +133,7 @@ public sealed class WinFormsLifetimeTests
     /// <summary>Waits for an asynchronous UI-state condition without blocking a test runner thread.</summary>
     /// <param name="condition">The condition to wait for.</param>
     /// <returns>A task that completes when the condition is met.</returns>
+    /// <exception cref="TimeoutException">Thrown when the Windows Forms operation exceeds its allotted time.</exception>
     private static async Task WaitForAsync(Func<bool> condition)
     {
         var deadline = SystemTimeProvider.GetUtcNow() + Timeout;
@@ -154,6 +156,7 @@ public sealed class WinFormsLifetimeTests
         private readonly List<LogEntry> _entries = [];
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public ILogger CreateLogger(string categoryName) => new RecordingLogger(_entries);
 
         /// <inheritdoc />
@@ -185,10 +188,12 @@ public sealed class WinFormsLifetimeTests
         private sealed class RecordingLogger(List<LogEntry> entries) : ILogger
         {
             /// <inheritdoc />
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public IDisposable? BeginScope<TState>(TState state)
                 where TState : notnull => null;
 
             /// <inheritdoc />
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public bool IsEnabled(LogLevel logLevel) => true;
 
             /// <inheritdoc />

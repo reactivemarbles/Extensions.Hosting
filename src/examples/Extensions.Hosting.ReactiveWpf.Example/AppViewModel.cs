@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using NuGet.Configuration;
 using NuGet.Protocol.Core.Types;
 using ReactiveUI;
@@ -15,6 +16,7 @@ namespace Extensions.Hosting.Reactive.Example;
 /// most derive off INotifyPropertyChanged.
 /// </summary>
 /// <seealso cref="ReactiveObject" />
+[DebuggerDisplay("Search term = {SearchTerm,nq}")]
 public class AppViewModel : ReactiveObject
 {
     /// <summary>Gets the search debounce in milliseconds.</summary>
@@ -59,6 +61,7 @@ public class AppViewModel : ReactiveObject
     /// <param name="term">The search term.</param>
     /// <param name="token">The cancellation token.</param>
     /// <returns>The package detail view models that match the search term.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the package source cannot be searched.</exception>
     private static async Task<IEnumerable<NugetDetailsViewModel>> SearchNuGetPackages(string term, CancellationToken token)
     {
         var providers = new List<Lazy<INuGetResourceProvider>>(Repository.Provider.GetCoreV3());

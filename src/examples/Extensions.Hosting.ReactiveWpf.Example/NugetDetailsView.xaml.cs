@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using System.Windows.Media.Imaging;
 using ReactiveUI;
 
@@ -14,13 +15,11 @@ namespace Extensions.Hosting.Reactive.Example;
 /// a class derived off IViewFor NugetDetailsViewModel and show that for the item.
 /// </summary>
 /// <seealso cref="System.Windows.Markup.IComponentConnector" />
+[DebuggerDisplay("Data context = {DataContext}")]
 public partial class NugetDetailsView : ReactiveUserControl<NugetDetailsViewModel>
 {
     /// <summary>Initializes a new instance of the <see cref="NugetDetailsView"/> class.</summary>
-    public NugetDetailsView()
-    {
-        InitializeComponent();
-    }
+    public NugetDetailsView() => InitializeComponent();
 
     /// <inheritdoc />
     protected override void OnInitialized(EventArgs e)

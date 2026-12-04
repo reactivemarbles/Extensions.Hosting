@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Hosting;
@@ -14,6 +15,7 @@ namespace ReactiveMarbles.Plugin.Example;
 /// <summary>Provides a timed background service example.</summary>
 /// <param name="logger">The logger used to record timed service activity.</param>
 /// <param name="hostApplicationLifetime">The host lifetime used to receive application lifecycle notifications.</param>
+[DebuggerDisplay("Timer active = {_timer != null}")]
 public class TimedHostedService(ILogger<TimedHostedService> logger, IHostApplicationLifetime hostApplicationLifetime) : HostedServiceBase<TimedHostedService>(logger, hostApplicationLifetime)
 {
     /// <summary>The interval between timer callbacks, in seconds.</summary>

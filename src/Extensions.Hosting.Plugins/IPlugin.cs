@@ -17,12 +17,12 @@ namespace ReactiveMarbles.Extensions.Hosting.Plugins;
 public interface IPlugin
 {
     /// <summary>Configures host-specific services and settings using the provided context and service collection.</summary>
-    /// <remarks>This method is typically called during application startup to customize the host's dependency
-    /// injection container and configuration. The implementation should not assume a specific type for
-    /// hostBuilderContext unless documented by the caller.</remarks>
     /// <param name="hostBuilderContext">An object containing contextual information about the host configuration. The expected type and contents depend
     /// on the hosting environment.</param>
     /// <param name="serviceCollection">The service collection to which services should be added. Used to register application and infrastructure
     /// services for dependency injection.</param>
+    /// <remarks>This method is typically called during application startup to customize the host's dependency
+    /// injection container and configuration. The implementation should not assume a specific type for
+    /// hostBuilderContext unless documented by the caller.</remarks>
     void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection);
 }

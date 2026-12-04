@@ -15,6 +15,7 @@ using ReactiveUI;
 namespace Extensions.Hosting.ReactiveAvalonia.Example;
 
 /// <summary>Represents package detail information shown in search results.</summary>
+[DebuggerDisplay("Title = {Title,nq}")]
 public class NugetDetailsViewModel : ReactiveObject
 {
     /// <summary>Stores the icon http client value.</summary>

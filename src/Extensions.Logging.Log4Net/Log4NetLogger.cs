@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 using ReactiveMarbles.Extensions.Logging.Log4Net.Entities;
 using Log4NetCoreLogger = log4net.Core.ILogger;
@@ -11,6 +13,7 @@ using LogManager = log4net.LogManager;
 namespace ReactiveMarbles.Extensions.Logging;
 
 /// <summary>The log4net logger class.</summary>
+[DebuggerDisplay("{_logger.Name,nq}")]
 public class Log4NetLogger : ILogger
 {
     /// <summary>Stores the external scope provider value.</summary>
@@ -46,6 +49,7 @@ public class Log4NetLogger : ILogger
     /// <returns>
     /// An IDisposable that ends the logical operation scope on dispose.
     /// </returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public IDisposable? BeginScope<TState>(TState state)
         where TState : notnull =>
         _externalScopeProvider.Push(state);
@@ -71,12 +75,12 @@ public class Log4NetLogger : ILogger
     }
 
     /// <summary>Logs an exception into the log.</summary>
+    /// <typeparam name="TState">The type of the state.</typeparam>
     /// <param name="logLevel">The log level.</param>
     /// <param name="eventId">The event Id.</param>
     /// <param name="state">The state.</param>
     /// <param name="exception">The exception.</param>
     /// <param name="formatter">The formatter.</param>
-    /// <typeparam name="TState">The type of the state.</typeparam>
     /// <exception cref="ArgumentNullException">Throws when the <paramref name="formatter"/> is null.</exception>
     public void Log<TState>(
         LogLevel logLevel,

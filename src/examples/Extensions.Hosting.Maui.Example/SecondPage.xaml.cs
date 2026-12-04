@@ -2,10 +2,13 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+
 namespace Extensions.Hosting.Maui.Example;
 
 /// <summary>Represents the second sample MAUI page.</summary>
 /// <seealso cref="Microsoft.Maui.Controls.ContentPage" />
+[DebuggerDisplay("Title = {Title,nq}")]
 public partial class SecondPage : ContentPage
 {
     /// <summary>Initializes a new instance of the <see cref="SecondPage"/> class.</summary>

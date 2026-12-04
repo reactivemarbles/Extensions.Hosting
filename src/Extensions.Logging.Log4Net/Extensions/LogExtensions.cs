@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using log4net;
 
 namespace ReactiveMarbles.Extensions.Logging.Log4Net.Extensions;
@@ -19,12 +20,14 @@ public static class LogExtensions
         /// <summary>Criticals the specified message.</summary>
         /// <param name="message">The message.</param>
         /// <param name="exception">The exception.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Critical(object message, Exception exception) =>
             log?.Logger.Log(null!, log4net.Core.Level.Critical, message, exception);
 
         /// <summary>Traces the specified message.</summary>
         /// <param name="message">The message.</param>
         /// <param name="exception">The exception.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Trace(object message, Exception exception) =>
             log?.Logger.Log(null!, log4net.Core.Level.Trace, message, exception);
     }

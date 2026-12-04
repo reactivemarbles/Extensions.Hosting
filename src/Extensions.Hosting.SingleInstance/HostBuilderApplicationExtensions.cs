@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -54,14 +55,14 @@ public static class HostBuilderApplicationExtensions
     extension(IHostApplicationBuilder hostBuilder)
     {
         /// <summary>Configures the application to enforce single-instance behavior using a mutex and allows customization of the mutex configuration.</summary>
-        /// <remarks>This method ensures that only one instance of the application runs at a time by registering a
-        /// mutex and a hosted service to manage application lifetime. Use the <paramref name="configureAction"/> parameter
-        /// to customize mutex options, such as the mutex name or behavior. This method should be called during application
-        /// startup configuration.</remarks>
         /// <param name="configureAction">An action that configures the mutex builder used to enforce single-instance behavior. This action is invoked
         /// with the mutex builder instance.</param>
         /// <returns>The same <see cref="IHostApplicationBuilder"/> instance, enabling further configuration.</returns>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
+        /// <remarks>This method ensures that only one instance of the application runs at a time by registering a
+        /// mutex and a hosted service to manage application lifetime. Use the <paramref name="configureAction"/> parameter
+        /// to customize mutex options, such as the mutex name or behavior. This method should be called during application
+        /// startup configuration.</remarks>
         public IHostApplicationBuilder ConfigureSingleInstance(Action<IMutexBuilder> configureAction)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -77,10 +78,11 @@ public static class HostBuilderApplicationExtensions
         }
 
         /// <summary>Configures the application to allow only a single instance to run by using a named mutex.</summary>
-        /// <remarks>Use this method to prevent multiple instances of the application from running simultaneously.
-        /// The mutex identifier should be unique to the application to avoid conflicts with other applications.</remarks>
         /// <param name="mutexId">The unique identifier for the mutex used to enforce single instance behavior. Cannot be null or empty.</param>
         /// <returns>The same instance of <see cref="IHostApplicationBuilder"/> for chaining further configuration.</returns>
+        /// <remarks>Use this method to prevent multiple instances of the application from running simultaneously.
+        /// The mutex identifier should be unique to the application to avoid conflicts with other applications.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder ConfigureSingleInstance(string mutexId) =>
             hostBuilder.ConfigureSingleInstance(builder => builder.MutexId = mutexId);
     }
@@ -90,12 +92,12 @@ public static class HostBuilderApplicationExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures the host builder to enforce single-instance application behavior using a mutex, and allows additional mutex configuration.</summary>
-        /// <remarks>This method ensures that only one instance of the application runs at a time by registering a
-        /// mutex-based lifetime service. Additional mutex options can be configured using the provided <paramref
-        /// name="configureAction"/>.</remarks>
         /// <param name="configureAction">An action to configure the mutex builder. Can be null if no additional configuration is required.</param>
         /// <returns>The same instance of <see cref="IHostBuilder"/> with single-instance enforcement configured.</returns>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
+        /// <remarks>This method ensures that only one instance of the application runs at a time by registering a
+        /// mutex-based lifetime service. Additional mutex options can be configured using the provided <paramref
+        /// name="configureAction"/>.</remarks>
         public IHostBuilder ConfigureSingleInstance(Action<IMutexBuilder> configureAction)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -112,12 +114,13 @@ public static class HostBuilderApplicationExtensions
         }
 
         /// <summary>Configures the host builder to enforce single-instance application behavior using a system-wide mutex.</summary>
-        /// <remarks>This method ensures that only one instance of the application can run at a time by using a
-        /// named mutex. If another instance is already running with the same mutex identifier, subsequent instances will
-        /// not start. Use a unique mutex identifier to avoid conflicts with other applications.</remarks>
         /// <param name="mutexId">The unique identifier for the mutex used to ensure only one instance of the application runs. Cannot be null or
         /// empty.</param>
         /// <returns>The same host builder instance, configured for single-instance enforcement.</returns>
+        /// <remarks>This method ensures that only one instance of the application can run at a time by using a
+        /// named mutex. If another instance is already running with the same mutex identifier, subsequent instances will
+        /// not start. Use a unique mutex identifier to avoid conflicts with other applications.</remarks>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder ConfigureSingleInstance(string mutexId) =>
             hostBuilder.ConfigureSingleInstance(builder => builder.MutexId = mutexId);
     }

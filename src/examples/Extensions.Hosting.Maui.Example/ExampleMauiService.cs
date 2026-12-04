@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Logging;
 using ReactiveMarbles.Extensions.Hosting.Maui;
 using Application = Microsoft.Maui.Controls.Application;
@@ -18,5 +19,6 @@ public class ExampleMauiService(ILogger<ExampleMauiService> logger) : IMauiServi
 
     /// <summary>Initializes the specified application.</summary>
     /// <param name="application">The application.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void Initialize(Application application) => ApplicationInitialized(logger, null);
 }

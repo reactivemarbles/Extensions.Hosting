@@ -3,10 +3,12 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.Generic;
+using System.Diagnostics;
 
 namespace ReactiveMarbles.Extensions.Logging.Log4Net.Entities;
 
 /// <summary>Class to store information of a log4net xml config file node.</summary>
+[DebuggerDisplay("XPath = {XPath,nq}")]
 public class NodeInfo
 {
     /// <summary>Gets or sets the x path to find the node to override.</summary>

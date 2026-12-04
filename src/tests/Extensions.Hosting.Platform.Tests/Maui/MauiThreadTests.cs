@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Maui.Controls;
@@ -126,6 +127,7 @@ public class MauiThreadTests
     private sealed class TestMauiService(TaskCompletionSource<Application?> initialized) : IMauiService
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Initialize(Application application) =>
             initialized.SetResult(application);
     }
@@ -157,6 +159,7 @@ public class MauiThreadTests
         }
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool DispatchDelayed(TimeSpan delay, Action action) =>
             Dispatch(action);
 

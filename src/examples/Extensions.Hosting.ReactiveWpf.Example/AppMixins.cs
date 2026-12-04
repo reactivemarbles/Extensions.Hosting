@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -27,6 +28,7 @@ public static class AppMixins
     {
         /// <summary>Configures logging for the sample host.</summary>
         /// <returns>The configured host builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal IHostBuilder ConfigureLogging() =>
             hostBuilder.ConfigureLogging(static (hostContext, configLogging) =>
                 configLogging
@@ -37,6 +39,7 @@ public static class AppMixins
         /// <summary>Configures host and application configuration sources.</summary>
         /// <param name="args">The command-line arguments.</param>
         /// <returns>The configured host builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal IHostBuilder ConfigureConfiguration(string[] args) =>
             hostBuilder.ConfigureHostConfiguration(configHost => configHost.SetBasePath(Directory.GetCurrentDirectory())
                 .AddJsonFile(HostSettingsFile, optional: true)

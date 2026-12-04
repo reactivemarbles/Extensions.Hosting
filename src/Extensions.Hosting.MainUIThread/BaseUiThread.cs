@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -10,12 +11,13 @@ using Microsoft.Extensions.Hosting;
 namespace ReactiveMarbles.Extensions.Hosting.UiThread;
 
 /// <summary>Provides a base class for managing a UI thread and its associated context using dependency injection.</summary>
+/// <typeparam name="T">The type of UI context to associate with the thread. Must implement <see cref="IUiContext"/>.</typeparam>
 /// <remarks>This class is designed to be inherited by platform-specific UI thread implementations. It manages the
 /// lifecycle of a UI thread, including initialization, startup synchronization, and graceful shutdown. The class uses
 /// dependency injection to provide services and context to the UI thread. Derived classes must implement the <see
 /// cref="PreUiThreadStart"/> and <see cref="UiThreadStart"/> methods to define custom initialization and UI execution
 /// logic.</remarks>
-/// <typeparam name="T">The type of UI context to associate with the thread. Must implement <see cref="IUiContext"/>.</typeparam>
+[DebuggerDisplay("Started = {_started}, Disposed = {_disposedValue}")]
 public abstract class BaseUiThread<T> : IDisposable
     where T : class, IUiContext
 {
@@ -50,15 +52,16 @@ public abstract class BaseUiThread<T> : IDisposable
     }
 
     /// <summary>Initializes a new instance of the <see cref="BaseUiThread{T}"/> class.</summary>
-    /// <remarks>The constructor creates and configures a new background thread to run the UI. On Windows
-    /// platforms, the thread is set to single-threaded apartment (STA) state to support UI frameworks that require it.
-    /// The provided service provider is used to resolve dependencies needed by the UI thread and is stored for later
-    /// use.</remarks>
     /// <param name="serviceProvider">The service provider used to resolve required services for the UI thread. Cannot be null.</param>
     /// <param name="useDedicatedUiThread">
     /// If set to <c>true</c>, a dedicated UI thread is created immediately and started by <see cref="Start"/>; otherwise, UI startup runs on the caller
     /// thread when <see cref="Start"/> is invoked.
     /// </param>
+    /// <exception cref="ArgumentNullException">Thrown when <paramref name="serviceProvider"/> is null.</exception>
+    /// <remarks>The constructor creates and configures a new background thread to run the UI. On Windows
+    /// platforms, the thread is set to single-threaded apartment (STA) state to support UI frameworks that require it.
+    /// The provided service provider is used to resolve dependencies needed by the UI thread and is stored for later
+    /// use.</remarks>
     protected BaseUiThread(IServiceProvider serviceProvider, bool useDedicatedUiThread)
     {
         _ = serviceProvider ?? throw new ArgumentNullException(nameof(serviceProvider));
@@ -230,6 +233,7 @@ public abstract class BaseUiThread<T> : IDisposable
     }
 
     /// <summary>Throws if this instance has already been disposed.</summary>
+    /// <exception cref="ObjectDisposedException">Thrown when the UI thread has been disposed.</exception>
     private void ThrowIfDisposed()
     {
         if (!_disposedValue)

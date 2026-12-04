@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
@@ -56,18 +57,21 @@ public class ReactivePluginBaseTests
     /// <summary>Returns a value indicating whether the descriptor registers the first hosted service.</summary>
     /// <param name="serviceDescriptor">The service descriptor to inspect.</param>
     /// <returns>True when the descriptor registers the first hosted service.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsFirstHostedServiceRegistration(ServiceDescriptor serviceDescriptor) =>
         IsHostedServiceRegistration<FirstReactiveHostedService>(serviceDescriptor);
 
     /// <summary>Returns a value indicating whether the descriptor registers the second hosted service.</summary>
     /// <param name="serviceDescriptor">The service descriptor to inspect.</param>
     /// <returns>True when the descriptor registers the second hosted service.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsSecondHostedServiceRegistration(ServiceDescriptor serviceDescriptor) =>
         IsHostedServiceRegistration<SecondReactiveHostedService>(serviceDescriptor);
 
     /// <summary>Returns a value indicating whether the descriptor registers the third hosted service.</summary>
     /// <param name="serviceDescriptor">The service descriptor to inspect.</param>
     /// <returns>True when the descriptor registers the third hosted service.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static bool IsThirdHostedServiceRegistration(ServiceDescriptor serviceDescriptor) =>
         IsHostedServiceRegistration<ThirdReactiveHostedService>(serviceDescriptor);
 
@@ -93,9 +97,11 @@ public class ReactivePluginBaseTests
     public class ReactiveHostedService : IHostedService
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task StartAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 }

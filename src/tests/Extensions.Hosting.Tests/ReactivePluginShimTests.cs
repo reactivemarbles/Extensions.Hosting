@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
@@ -475,9 +476,11 @@ public class ReactivePluginShimTests
     public sealed class ReactiveHostedService : IHostedService
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task StartAsync(CancellationToken cancellationToken) => Task.CompletedTask;
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
@@ -522,6 +525,7 @@ public class ReactivePluginShimTests
     private sealed class ReactiveOrderedExplicitPlugin(string name, List<string> configuredPlugins) : IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(name);
     }
@@ -535,6 +539,7 @@ public class ReactivePluginShimTests
         public const string Name = "EarlierReactive";
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(Name);
     }
@@ -548,6 +553,7 @@ public class ReactivePluginShimTests
         public const string Name = "LaterReactive";
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(Name);
     }

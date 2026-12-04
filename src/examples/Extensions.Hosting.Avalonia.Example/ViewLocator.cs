@@ -12,12 +12,12 @@ namespace Dapplo.Hosting.Sample.AvaloniaDemo;
 public class ViewLocator : IDataTemplate
 {
     /// <summary>Creates a new instance of a Control that corresponds to the type of the provided data object.</summary>
-    /// <remarks>This method infers the Control type by replacing 'ViewModel' with 'View' in the data object's
-    /// type name. If the type cannot be resolved or instantiation fails, a TextBlock with an error message is returned
-    /// instead.</remarks>
     /// <param name="param">The data object used to determine which Control type to instantiate. Cannot be null.</param>
     /// <returns>A Control instance that matches the type of the data object, or null if the data is null. If the corresponding
     /// Control type cannot be found or instantiated, returns a TextBlock indicating the error.</returns>
+    /// <remarks>This method infers the Control type by replacing 'ViewModel' with 'View' in the data object's
+    /// type name. If the type cannot be resolved or instantiation fails, a TextBlock with an error message is returned
+    /// instead.</remarks>
     public Control? Build(object? param)
     {
         if (param is null)

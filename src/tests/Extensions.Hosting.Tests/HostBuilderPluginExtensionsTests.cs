@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using ReactiveMarbles.Extensions.Hosting.Plugins;
@@ -472,6 +473,7 @@ public class HostBuilderPluginExtensionsTests
     private sealed class OrderedExplicitPlugin(string name, List<string> configuredPlugins) : IPlugin
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(name);
     }
@@ -485,6 +487,7 @@ public class HostBuilderPluginExtensionsTests
         public const string Name = "Earlier";
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(Name);
     }
@@ -498,6 +501,7 @@ public class HostBuilderPluginExtensionsTests
         public const string Name = "Later";
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ConfigureHost(object hostBuilderContext, IServiceCollection serviceCollection) =>
             configuredPlugins.Add(Name);
     }

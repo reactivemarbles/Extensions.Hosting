@@ -3,8 +3,11 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 
 #if NET462
 using System.Security.AccessControl;
@@ -19,6 +22,7 @@ namespace ReactiveMarbles.Extensions.Hosting.AppServices;
 /// depending on the use case. The class is disposable; always call Dispose when the mutex is no longer needed to
 /// release the lock and associated resources. Thread safety is not guaranteed for multiple threads using the same
 /// ResourceMutex instance.</remarks>
+[DebuggerDisplay("{_mutexId,nq}, Locked = {IsLocked}")]
 public sealed class ResourceMutex : IDisposable
 {
     /// <summary>Stores the default owner-thread join timeout in seconds.</summary>
@@ -98,7 +102,7 @@ public sealed class ResourceMutex : IDisposable
     private readonly ManualResetEventSlim _releaseSignal = new(initialState: false);
 
     /// <summary>Stores the disposed value.</summary>
-    private bool _disposedValue;
+    private int _disposedValue;
 
     /// <summary>Stores the owner thread value.</summary>
     private Thread? _ownerThread;
@@ -151,6 +155,7 @@ public sealed class ResourceMutex : IDisposable
     /// <param name="logger">The logger to use for diagnostic messages. If null, a default logger is created.</param>
     /// <param name="mutexId">The unique identifier for the mutex.</param>
     /// <returns>An acquired resource mutex.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ResourceMutex Create(ILogger? logger, string? mutexId) =>
         Create(logger, mutexId, resourceName: null, global: false);
 
@@ -159,6 +164,7 @@ public sealed class ResourceMutex : IDisposable
     /// <param name="mutexId">The unique identifier for the mutex.</param>
     /// <param name="resourceName">The name of the protected resource.</param>
     /// <returns>An acquired resource mutex.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ResourceMutex Create(ILogger? logger, string? mutexId, string? resourceName) =>
         Create(logger, mutexId, resourceName, global: false);
 
@@ -167,13 +173,11 @@ public sealed class ResourceMutex : IDisposable
     /// <param name="mutexId">The unique identifier for the mutex.</param>
     /// <param name="global">true to create a global mutex; false to create a local mutex.</param>
     /// <returns>An acquired resource mutex.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static ResourceMutex Create(ILogger? logger, string? mutexId, bool global) =>
         Create(logger, mutexId, resourceName: null, global);
 
     /// <summary>Creates and acquires a new resource mutex for synchronizing access to a named resource across processes.</summary>
-    /// <remarks>The returned ResourceMutex is locked upon creation. Callers are responsible for releasing the
-    /// mutex when it is no longer needed. If a logger is not provided, a default logger is created
-    /// internally.</remarks>
     /// <param name="logger">The logger to use for diagnostic messages. If null, a default logger is created.</param>
     /// <param name="mutexId">The unique identifier for the mutex. Cannot be null, empty, or consist only of white-space characters.</param>
     /// <param name="resourceName">An optional name for the resource being protected. May be null if not applicable.</param>
@@ -181,26 +185,28 @@ public sealed class ResourceMutex : IDisposable
     /// <returns>A ResourceMutex instance that is already acquired and can be used to synchronize access to the specified
     /// resource.</returns>
     /// <exception cref="ArgumentException">Thrown if mutexId is null, empty, or consists only of white-space characters.</exception>
+    /// <remarks>The returned ResourceMutex is locked upon creation. Callers are responsible for releasing the
+    /// mutex when it is no longer needed. Diagnostics are discarded when no logger is provided.</remarks>
     public static ResourceMutex Create(ILogger? logger, string? mutexId, string? resourceName, bool global)
     {
         var resourceMutexId = !string.IsNullOrWhiteSpace(mutexId)
             ? mutexId
             : throw new ArgumentException("The mutex identifier cannot be null, empty, or consist only of white-space characters.", nameof(mutexId));
 
-        logger ??= new LoggerFactory().CreateLogger<ResourceMutex>();
+        logger ??= NullLogger<ResourceMutex>.Instance;
         var applicationMutex = new ResourceMutex(logger, (global ? @"Global\" : @"Local\") + resourceMutexId, resourceName);
         _ = applicationMutex.Lock();
         return applicationMutex;
     }
 
     /// <summary>Attempts to acquire an exclusive application-wide mutex to prevent multiple instances from running concurrently.</summary>
+    /// <returns>true if the mutex was successfully acquired and the lock is held by the current instance; otherwise, false.</returns>
     /// <remarks>This method spawns a dedicated background thread to own the mutex for its entire lifetime.
     /// This ensures that <see cref="Dispose"/> can safely release the mutex from any calling thread, because
     /// <see cref="Mutex.ReleaseMutex"/> is always invoked on the thread that originally
     /// acquired it. If the mutex is already held by another process or user, the method returns false. The lock
     /// should be released by calling <see cref="Dispose"/> when no longer needed to avoid resource
     /// contention.</remarks>
-    /// <returns>true if the mutex was successfully acquired and the lock is held by the current instance; otherwise, false.</returns>
     public bool Lock()
     {
         _tryingToGetMutex(_logger, _resourceName, _mutexId, null);
@@ -220,12 +226,10 @@ public sealed class ResourceMutex : IDisposable
     /// call multiple times; subsequent calls have no effect.</remarks>
     public void Dispose()
     {
-        if (_disposedValue)
+        if (Interlocked.Exchange(ref _disposedValue, 1) != 0)
         {
             return;
         }
-
-        _disposedValue = true;
 
         // Signal the owning thread to release the mutex, then wait for it to finish.
         _releaseSignal.Set();
@@ -275,10 +279,9 @@ public sealed class ResourceMutex : IDisposable
         {
             var mutex = _createMutex(_mutexId);
             applicationMutex = mutex.Mutex;
-            var createdNew = mutex.CreatedNew;
 
             // 2) if the mutex wasn't created new get the right to it, this returns false if it's already locked
-            if (!createdNew)
+            if (!mutex.CreatedNew)
             {
                 IsLocked = applicationMutex.WaitOne(MutexWaitTimeoutMilliseconds);
                 if (!IsLocked)

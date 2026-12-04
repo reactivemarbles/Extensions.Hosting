@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.IO;
+using System.Runtime.CompilerServices;
 using log4net;
 using log4net.Appender;
 using log4net.Config;
@@ -192,6 +193,7 @@ public class Log4NetBranchCoverageTests
         }
 
         /// <summary>Invokes the non-disposing cleanup path.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void DisposeWithoutManagedCleanup() => Dispose(false);
     }
 }

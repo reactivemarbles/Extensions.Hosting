@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Maui.Controls;
 
@@ -16,6 +17,7 @@ internal sealed class MauiApplicationStarter : IMauiApplicationStarter
         serviceProvider.GetService<Application>() ?? new Application();
 
     /// <inheritdoc />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public void RegisterApplicationExit(Application mauiApplication, Action onApplicationExit) =>
         RegisterApplicationExit(
             handler => mauiApplication.ModalPopping += handler,
@@ -24,6 +26,7 @@ internal sealed class MauiApplicationStarter : IMauiApplicationStarter
     /// <summary>Registers an application-exit callback through the supplied modal-pop subscription.</summary>
     /// <param name="subscribe">The callback that subscribes the modal-pop event handler.</param>
     /// <param name="onApplicationExit">The callback to invoke when the application exits.</param>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal static void RegisterApplicationExit(
         Action<EventHandler<ModalPoppingEventArgs>> subscribe,
         Action onApplicationExit) =>

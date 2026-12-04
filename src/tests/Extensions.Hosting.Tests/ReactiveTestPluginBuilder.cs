@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Extensions.FileSystemGlobbing;
 using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
@@ -9,6 +10,7 @@ using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins;
 namespace Extensions.Hosting.Tests;
 
 /// <summary>Test implementation of the reactive shim IPluginBuilder for unit testing.</summary>
+[DebuggerDisplay("Plugin directories = {PluginDirectories.Count}, Required = {FailIfNoPlugins}")]
 public class ReactiveTestPluginBuilder : IPluginBuilder
 {
     /// <inheritdoc />

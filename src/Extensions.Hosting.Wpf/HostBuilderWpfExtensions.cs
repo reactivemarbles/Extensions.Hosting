@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -22,13 +23,13 @@ public static class HostBuilderWpfExtensions
     private const string WpfContextKey = nameof(WpfContext);
 
     /// <summary>Attempts to retrieve an existing IWpfContext instance from the specified properties dictionary, or creates and stores a new instance if one does not exist.</summary>
-    /// <remarks>If no IWpfContext is present in the dictionary, a new instance is created, added to the
-    /// dictionary, and returned via the out parameter. Subsequent calls with the same dictionary will retrieve the same
-    /// instance.</remarks>
     /// <param name="properties">The property dictionary used to store the context.</param>
     /// <param name="wpfContext">When this method returns, contains the IWpfContext instance retrieved from the dictionary if one exists;
     /// otherwise, a newly created IWpfContext instance.</param>
     /// <returns>true if an IWpfContext instance was found in the dictionary; otherwise, false.</returns>
+    /// <remarks>If no IWpfContext is present in the dictionary, a new instance is created, added to the
+    /// dictionary, and returned via the out parameter. Subsequent calls with the same dictionary will retrieve the same
+    /// instance.</remarks>
     private static bool TryRetrieveWpfContext(IDictionary<object, object> properties, out IWpfContext wpfContext)
     {
         if (properties.TryGetValue(WpfContextKey, out var wpfContextAsObject))
@@ -142,17 +143,18 @@ public static class HostBuilderWpfExtensions
     {
         /// <summary>Enables WPF lifetime management using <see cref="ShutdownMode.OnLastWindowClose"/>.</summary>
         /// <returns>The same host application builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder UseWpfLifetime() =>
             hostBuilder.UseWpfLifetime(ShutdownMode.OnLastWindowClose);
 
         /// <summary>Enables WPF-specific application lifetime management for the host, configuring how the application shuts down based on the specified shutdown mode.</summary>
-        /// <remarks>This method links the application's lifetime to the WPF application's lifetime, allowing the
-        /// host to shut down according to the specified shutdown mode. Call this method after configuring WPF services and
-        /// before building the host.</remarks>
         /// <param name="shutdownMode">The shutdown behavior for the WPF application. Defaults to ShutdownMode.OnLastWindowClose.</param>
         /// <returns>The same instance of the host application builder, configured to use WPF lifetime management.</returns>
         /// <exception cref="ArgumentNullException">Thrown if the hostBuilder parameter is null.</exception>
         /// <exception cref="NotSupportedException">Thrown if WPF has not been configured on the host builder before calling this method.</exception>
+        /// <remarks>This method links the application's lifetime to the WPF application's lifetime, allowing the
+        /// host to shut down according to the specified shutdown mode. Call this method after configuring WPF services and
+        /// before building the host.</remarks>
         public IHostApplicationBuilder UseWpfLifetime(ShutdownMode shutdownMode)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -169,11 +171,13 @@ public static class HostBuilderWpfExtensions
 
         /// <summary>Configures WPF support using the default builder settings.</summary>
         /// <returns>The same host application builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder ConfigureWpf() => hostBuilder.ConfigureWpf(null);
 
         /// <summary>Configures WPF support and applies the supplied builder configuration.</summary>
         /// <param name="configureDelegate">The optional WPF builder configuration.</param>
         /// <returns>The same host application builder.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostApplicationBuilder ConfigureWpf(Action<IWpfBuilder>? configureDelegate)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -194,13 +198,13 @@ public static class HostBuilderWpfExtensions
         }
 
         /// <summary>Configures WPF support and registers a deferred application factory.</summary>
-        /// <remarks>The factory is deferred until the application is first resolved from dependency injection,
-        /// normally during WPF startup on the WPF UI thread. Callers should not resolve the WPF application from a
-        /// non-UI thread.</remarks>
         /// <typeparam name="TApplication">The WPF application type created by the factory.</typeparam>
         /// <param name="applicationFactory">The factory that creates the WPF application.</param>
         /// <returns>The same host application builder.</returns>
         /// <exception cref="ArgumentNullException">Thrown when the host builder or application factory is null.</exception>
+        /// <remarks>The factory is deferred until the application is first resolved from dependency injection,
+        /// normally during WPF startup on the WPF UI thread. Callers should not resolve the WPF application from a
+        /// non-UI thread.</remarks>
         public IHostApplicationBuilder ConfigureWpfApplication<TApplication>(
             Func<IServiceProvider, TApplication> applicationFactory)
             where TApplication : Application
@@ -220,18 +224,19 @@ public static class HostBuilderWpfExtensions
     {
         /// <summary>Enables WPF lifetime management using <see cref="ShutdownMode.OnLastWindowClose"/>.</summary>
         /// <returns>The same host builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder UseWpfLifetime() =>
             hostBuilder.UseWpfLifetime(ShutdownMode.OnLastWindowClose);
 
         /// <summary>Enables WPF application lifetime integration for the host, configuring shutdown behavior according to the specified mode.</summary>
-        /// <remarks>This method should be called after configuring WPF on the host builder. It links the host's
-        /// lifetime to the WPF application's lifetime, ensuring that the host shuts down according to the specified
-        /// shutdown mode.</remarks>
         /// <param name="shutdownMode">The shutdown mode that determines when the WPF application will exit. The default is
         /// ShutdownMode.OnLastWindowClose.</param>
         /// <returns>The same instance of <see cref="IHostBuilder"/> for chaining further configuration.</returns>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
         /// <exception cref="NotSupportedException">Thrown if WPF has not been configured on the host builder before calling this method.</exception>
+        /// <remarks>This method should be called after configuring WPF on the host builder. It links the host's
+        /// lifetime to the WPF application's lifetime, ensuring that the host shuts down according to the specified
+        /// shutdown mode.</remarks>
         public IHostBuilder UseWpfLifetime(ShutdownMode shutdownMode)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -250,11 +255,13 @@ public static class HostBuilderWpfExtensions
 
         /// <summary>Configures WPF support using the default builder settings.</summary>
         /// <returns>The same host builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder ConfigureWpf() => hostBuilder.ConfigureWpf(null);
 
         /// <summary>Configures WPF support and applies the supplied builder configuration.</summary>
         /// <param name="configureDelegate">The optional WPF builder configuration.</param>
         /// <returns>The same host builder.</returns>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostBuilder ConfigureWpf(Action<IWpfBuilder>? configureDelegate)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -286,13 +293,13 @@ public static class HostBuilderWpfExtensions
         }
 
         /// <summary>Configures WPF support and registers a deferred application factory.</summary>
-        /// <remarks>The factory is deferred until the application is first resolved from dependency injection,
-        /// normally during WPF startup on the WPF UI thread. Callers should not resolve the WPF application from a
-        /// non-UI thread.</remarks>
         /// <typeparam name="TApplication">The WPF application type created by the factory.</typeparam>
         /// <param name="applicationFactory">The factory that creates the WPF application.</param>
         /// <returns>The same host builder.</returns>
         /// <exception cref="ArgumentNullException">Thrown when the host builder or application factory is null.</exception>
+        /// <remarks>The factory is deferred until the application is first resolved from dependency injection,
+        /// normally during WPF startup on the WPF UI thread. Callers should not resolve the WPF application from a
+        /// non-UI thread.</remarks>
         public IHostBuilder ConfigureWpfApplication<TApplication>(
             Func<IServiceProvider, TApplication> applicationFactory)
             where TApplication : Application

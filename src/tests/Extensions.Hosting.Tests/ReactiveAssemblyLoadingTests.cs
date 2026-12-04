@@ -4,6 +4,7 @@
 
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using ReactiveMarbles.Extensions.Hosting.Reactive.Plugins.Internals;
 using ReactiveAssemblyDependencyResolver = ReactiveMarbles.Extensions.Hosting.Reactive.Plugins.Internals.AssemblyDependencyResolver;
 using ReactiveAssemblyLoadContext = ReactiveMarbles.Extensions.Hosting.Reactive.Plugins.Internals.AssemblyLoadContext;
@@ -143,9 +144,7 @@ public class ReactiveAssemblyLoadingTests
     [Test]
     public async Task AssemblyLoadContext_Default_ExposesNameAndAssemblies()
     {
-        var context = ReactiveAssemblyLoadContext.Default;
-
-        await Assert.That(context.Name).IsEqualTo("default");
+        await Assert.That(ReactiveAssemblyLoadContext.Default.Name).IsEqualTo("default");
         await Assert.That(TestEnumerable.ContainsAny(ReactiveAssemblyLoadContext.Assemblies)).IsTrue();
     }
 
@@ -169,7 +168,7 @@ public class ReactiveAssemblyLoadingTests
     {
         var context = new ReactiveAssemblyLoadContext("test");
 
-        Assembly? assembly = context.LoadFromAssemblyName(new("Missing.Assembly"));
+        var assembly = context.LoadFromAssemblyName(new("Missing.Assembly"));
 
         await Assert.That(assembly).IsNull();
     }
@@ -228,9 +227,7 @@ public class ReactiveAssemblyLoadingTests
     [Test]
     public async Task TryGetAssembly_WithLoadedAssembly_ReturnsTrue()
     {
-        var context = ReactiveAssemblyLoadContext.Default;
-
-        var result = context.TryGetAssembly(typeof(ReactiveAssemblyLoadingTests).Assembly.GetName(), out var assembly);
+        var result = ReactiveAssemblyLoadContext.Default.TryGetAssembly(typeof(ReactiveAssemblyLoadingTests).Assembly.GetName(), out var assembly);
 
         await Assert.That(result).IsTrue();
         await Assert.That(assembly).IsEqualTo(typeof(ReactiveAssemblyLoadingTests).Assembly);
@@ -241,9 +238,7 @@ public class ReactiveAssemblyLoadingTests
     [Test]
     public async Task TryGetAssembly_WithMissingAssembly_ReturnsFalse()
     {
-        var context = ReactiveAssemblyLoadContext.Default;
-
-        var result = context.TryGetAssembly(new("Missing.Plugin.Assembly"), out var assembly);
+        var result = ReactiveAssemblyLoadContext.Default.TryGetAssembly(new("Missing.Plugin.Assembly"), out var assembly);
 
         await Assert.That(result).IsFalse();
         await Assert.That(assembly).IsNull();
@@ -398,11 +393,13 @@ public class ReactiveAssemblyLoadingTests
         /// <summary>Calls the protected native load-from-path helper.</summary>
         /// <param name="path">The native library path.</param>
         /// <returns>The native library handle.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static IntPtr LoadNativeFromPath(string path) => LoadUnmanagedDllFromPath(path);
 
         /// <summary>Calls the protected native load-by-name helper.</summary>
         /// <param name="name">The native library name.</param>
         /// <returns>The native library handle.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IntPtr LoadNativeByName(string name) => LoadUnmanagedDll(name);
 
         /// <inheritdoc />

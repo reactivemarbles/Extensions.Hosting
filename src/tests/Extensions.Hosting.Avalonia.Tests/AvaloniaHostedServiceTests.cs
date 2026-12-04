@@ -88,6 +88,7 @@ public sealed class AvaloniaHostedServiceTests
     /// <summary>Gets the Avalonia hosted service registered by a host.</summary>
     /// <param name="host">The configured host.</param>
     /// <returns>The registered Avalonia hosted service.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when the host has no Avalonia hosted service.</exception>
     private static AvaloniaHostedService GetHostedService(IHost host)
     {
         foreach (var service in host.Services.GetServices<IHostedService>())

@@ -4,6 +4,7 @@
 
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.ServiceProcess;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
@@ -321,9 +322,11 @@ public class PluginServiceTests
 
         /// <summary>Signals that the service control manager started this service.</summary>
         /// <param name="args">The service start arguments.</param>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Start(string[] args) => OnStart(args);
 
         /// <summary>Signals that the service control manager stopped this service.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void StopFromServiceControlManager() => OnStop();
     }
 
@@ -368,9 +371,11 @@ public class PluginServiceTests
         public void StopService(ServiceBase service) => StopServiceCallCount++;
 
         /// <summary>Releases an in-progress simulated service run.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void ReleaseServiceRun() => _serviceRunRelease.Set();
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Dispose() => _serviceRunRelease.Dispose();
     }
 
@@ -402,6 +407,7 @@ public class PluginServiceTests
         public int StopApplicationCallCount { get; private set; }
 
         /// <summary>Triggers the application-stopping token.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void TriggerStopping() => _applicationStopping.Cancel();
 
         /// <inheritdoc />

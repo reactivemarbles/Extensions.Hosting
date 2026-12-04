@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using ReactiveMarbles.Extensions.Hosting.AppServices;
@@ -9,6 +10,7 @@ using ReactiveMarbles.Extensions.Hosting.AppServices;
 namespace Extensions.Hosting.Tests;
 
 /// <summary>Test implementation of IMutexBuilder for unit testing.</summary>
+[DebuggerDisplay("Mutex = {MutexId,nq}, Global = {IsGlobal}")]
 public class TestMutexBuilder : IMutexBuilder
 {
     /// <inheritdoc />

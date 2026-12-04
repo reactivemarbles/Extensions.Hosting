@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection;
 using Microsoft.Extensions.Logging;
 using ReactiveMarbles.Extensions.Logging.Log4Net.Entities;
@@ -10,12 +11,13 @@ using ReactiveMarbles.Extensions.Logging.Log4Net.Entities;
 namespace ReactiveMarbles.Extensions.Logging;
 
 /// <summary>The log4Net provider options.</summary>
+/// <param name="log4NetConfigFileName">The path to the log4net configuration file to be used for logger setup. Cannot be null or empty.</param>
+/// <param name="watch">true to enable watching the configuration file for changes; otherwise, false.</param>
 /// <remarks>
 /// Initializes a new instance of the <see cref="Log4NetProviderOptions"/> class with the specified configuration file name and.
 /// watch setting.
 /// </remarks>
-/// <param name="log4NetConfigFileName">The path to the log4net configuration file to be used for logger setup. Cannot be null or empty.</param>
-/// <param name="watch">true to enable watching the configuration file for changes; otherwise, false.</param>
+[DebuggerDisplay("Configuration = {Log4NetConfigFileName,nq}, Watch = {Watch}")]
 public sealed class Log4NetProviderOptions(string log4NetConfigFileName, bool watch)
 {
     /// <summary>The default log4 net file name.</summary>

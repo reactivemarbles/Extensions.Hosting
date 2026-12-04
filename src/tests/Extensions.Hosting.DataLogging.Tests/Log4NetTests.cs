@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using log4net;
 using CoreLevel = log4net.Core.Level;
 using LoggingEvent = log4net.Core.LoggingEvent;
@@ -331,6 +332,7 @@ public class Log4NetTests
     /// <summary>Gets a core logger for event-factory tests.</summary>
     /// <param name="logger">The adapter logger.</param>
     /// <returns>The core logger.</returns>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private static log4net.Core.ILogger GetCoreLogger(Log4NetLogger logger) =>
         LogManager.GetLogger(logger.Name).Logger;
 
@@ -389,6 +391,7 @@ public class Log4NetTests
         /// <summary>Creates an empty logger.</summary>
         /// <param name="categoryName">The category name.</param>
         /// <returns>An empty logger.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public ILogger CreateLogger(string categoryName) => new EmptyLogger();
 
         /// <summary>Disposes the provider.</summary>
@@ -404,12 +407,14 @@ public class Log4NetTests
         /// <typeparam name="TState">The scope state type.</typeparam>
         /// <param name="state">The scope state.</param>
         /// <returns>No scope.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IDisposable? BeginScope<TState>(TState state)
             where TState : notnull => null;
 
         /// <summary>Reports logging as disabled.</summary>
         /// <param name="logLevel">The log level.</param>
         /// <returns>false.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsEnabled(LogLevel logLevel) => false;
 
         /// <summary>Does not log.</summary>

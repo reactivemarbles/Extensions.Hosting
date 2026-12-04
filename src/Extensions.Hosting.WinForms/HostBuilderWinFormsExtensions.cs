@@ -4,6 +4,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -57,6 +58,7 @@ public static class HostBuilderWinFormsExtensions
 
         /// <summary>Configures WinForms support without additional context configuration.</summary>
         /// <returns>The same host application builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder ConfigureWinForms() => hostBuilder.ConfigureWinForms((Action<IWinFormsContext>?)null);
 
         /// <summary>Configures WinForms support and applies the supplied context configuration.</summary>
@@ -82,6 +84,7 @@ public static class HostBuilderWinFormsExtensions
         /// <summary>Configures WinForms and registers the specified main form type.</summary>
         /// <param name="viewType">The main form type.</param>
         /// <returns>The same host application builder.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostApplicationBuilder ConfigureWinForms(Type viewType) =>
             hostBuilder.ConfigureWinForms(viewType, null);
 
@@ -114,6 +117,7 @@ public static class HostBuilderWinFormsExtensions
         /// <param name="shellType">The shell form type.</param>
         /// <returns>The same host application builder.</returns>
         /// <exception cref="ArgumentException">Thrown if <paramref name="shellType"/> does not inherit from <see cref="Form"/> or implement <see cref="IWinFormsShell"/>.</exception>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="hostBuilder"/> is null.</exception>
         public IHostApplicationBuilder ConfigureWinFormsShell(Type shellType)
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -129,6 +133,7 @@ public static class HostBuilderWinFormsExtensions
     {
         /// <summary>Enables WinForms lifetime management for the host.</summary>
         /// <returns>The configured host builder, or null when the receiver is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? UseWinFormsLifetime() =>
             hostBuilder?.ConfigureServices((_, _) =>
             {
@@ -138,11 +143,13 @@ public static class HostBuilderWinFormsExtensions
 
         /// <summary>Configures WinForms support without additional context configuration.</summary>
         /// <returns>The configured host builder, or null when the receiver is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? ConfigureWinForms() => hostBuilder?.ConfigureWinForms((Action<IWinFormsContext>?)null);
 
         /// <summary>Configures WinForms support and applies the supplied context configuration.</summary>
         /// <param name="configureAction">The optional context configuration.</param>
         /// <returns>The configured host builder, or null when the receiver is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? ConfigureWinForms(Action<IWinFormsContext>? configureAction) =>
             hostBuilder?.ConfigureServices((hostBuilderContext, serviceCollection) =>
             {
@@ -160,6 +167,7 @@ public static class HostBuilderWinFormsExtensions
         /// <summary>Configures WinForms and registers the specified main form type.</summary>
         /// <param name="viewType">The main form type.</param>
         /// <returns>The configured host builder, or null when the receiver is null.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder? ConfigureWinForms(Type viewType) =>
             hostBuilder?.ConfigureWinForms(viewType, null);
 

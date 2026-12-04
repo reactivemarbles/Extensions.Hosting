@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
@@ -31,6 +32,7 @@ public sealed partial class SingleShellLifecycleCoverageTests
 
     /// <summary>Verifies a single shell window is used as the WPF application's main window.</summary>
     /// <returns>A task that represents the asynchronous test operation.</returns>
+    /// <exception cref="InvalidOperationException">Thrown when startup completes without initializing the WPF application.</exception>
     [Test]
     public async Task StartAsync_SingleShellRunsApplicationWithRegisteredWindow()
     {
@@ -146,6 +148,7 @@ public sealed partial class SingleShellLifecycleCoverageTests
         }
 
         /// <summary>Runs the protected WPF UI-thread start implementation.</summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void RunUiThreadStart() => UiThreadStart();
     }
 

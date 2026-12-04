@@ -3,6 +3,7 @@
 // See the LICENSE file in the project root for full license information.
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using ReactiveMarbles.Extensions.Hosting.UiThread;
@@ -22,6 +23,7 @@ public interface IWinUIContext : IUiContext
     /// <remarks>Set this property to specify a custom window type for the application. If the value is null,
     /// the default window type will be used. Changing this property may affect how the application window is
     /// instantiated or displayed.</remarks>
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
     Type? AppWindowType { get; set; }
 
     /// <summary>Gets or sets the dispatcher queue associated with the object.</summary>

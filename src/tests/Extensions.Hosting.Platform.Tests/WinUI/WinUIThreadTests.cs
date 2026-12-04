@@ -3,6 +3,8 @@
 // See the LICENSE file in the project root for full license information.
 
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -157,6 +159,7 @@ public class WinUIThreadTests
         public Window? AppWindow { get; set; }
 
         /// <inheritdoc />
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
         public Type? AppWindowType { get; set; }
 
         /// <inheritdoc />
@@ -193,11 +196,15 @@ public class WinUIThreadTests
         }
 
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public Application GetApplication(IServiceProvider serviceProvider) =>
             GetNull<Application>();
 
         /// <inheritdoc />
-        public Window CreateWindow(IServiceProvider serviceProvider, Type windowType) =>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public Window CreateWindow(
+            IServiceProvider serviceProvider,
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)] Type windowType) =>
             GetNull<Window>();
 
         /// <inheritdoc />
@@ -230,6 +237,7 @@ public class WinUIThreadTests
     private sealed class TestWinUIService(List<Application?> initializedApplications) : IWinUIService
     {
         /// <inheritdoc />
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Initialize(Application application) =>
             initializedApplications.Add(application);
     }

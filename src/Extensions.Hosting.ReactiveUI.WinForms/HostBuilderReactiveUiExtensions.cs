@@ -2,6 +2,7 @@
 // ReactiveUI Association Incorporated licenses this file to you under the MIT license.
 // See the LICENSE file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
@@ -32,13 +33,13 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHost host)
     {
         /// <summary>Configures the dependency resolver for the specified host and invokes a custom container factory action.</summary>
-        /// <remarks>This method enables integration with the Microsoft dependency resolver and allows for further
-        /// customization of the service provider through the specified action. The method does not modify the host instance
-        /// itself, but may affect global dependency resolution behavior.</remarks>
         /// <param name="containerFactory">An action that receives the host's service provider for additional container configuration. Can be null if no
         /// additional configuration is required.</param>
         /// <returns>The original host instance after applying the dependency resolver and invoking the container factory action, or
         /// null if the input host is null.</returns>
+        /// <remarks>This method enables integration with the Microsoft dependency resolver and allows for further
+        /// customization of the service provider through the specified action. The method does not modify the host instance
+        /// itself, but may affect global dependency resolution behavior.</remarks>
         public IHost? MapSplatLocator(Action<IServiceProvider?> containerFactory)
         {
             var c = host?.Services;
@@ -53,12 +54,12 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHostApplicationBuilder hostBuilder)
     {
         /// <summary>Configures Splat to use the Microsoft dependency resolver within the specified host application builder.</summary>
-        /// <remarks>This method enables Splat and ReactiveUI to resolve dependencies using the
-        /// Microsoft.Extensions.DependencyInjection container. Call this method during application startup to ensure that
-        /// Splat services are registered with the application's dependency injection system.</remarks>
         /// <returns>The same <see cref="IHostApplicationBuilder"/> instance, configured to use the Microsoft dependency resolver for
         /// Splat.</returns>
         /// <exception cref="ArgumentNullException">Thrown if <paramref name="hostBuilder"/> is null.</exception>
+        /// <remarks>This method enables Splat and ReactiveUI to resolve dependencies using the
+        /// Microsoft.Extensions.DependencyInjection container. Call this method during application startup to ensure that
+        /// Splat services are registered with the application's dependency injection system.</remarks>
         public IHostApplicationBuilder ConfigureSplatForMicrosoftDependencyResolver()
         {
             _ = hostBuilder ?? throw new ArgumentNullException(nameof(hostBuilder));
@@ -83,10 +84,11 @@ public static class HostBuilderReactiveUiExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>Configures the specified host builder to use the Microsoft dependency resolver with Splat and initializes ReactiveUI integration for WinForms applications.</summary>
+        /// <returns>The same <see cref="IHostBuilder"/> instance so that additional configuration calls can be chained.</returns>
         /// <remarks>This method enables Splat to use the Microsoft dependency injection container and sets up
         /// ReactiveUI for WinForms. Call this method before building the host to ensure that Splat and ReactiveUI services
         /// are available throughout the application.</remarks>
-        /// <returns>The same <see cref="IHostBuilder"/> instance so that additional configuration calls can be chained.</returns>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IHostBuilder ConfigureSplatForMicrosoftDependencyResolver() =>
             hostBuilder.ConfigureServices(static (serviceCollection) =>
             {
