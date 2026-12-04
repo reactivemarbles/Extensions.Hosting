@@ -7,7 +7,7 @@
     <MauiNet10PackageVersion>10.0.130</MauiNet10PackageVersion>
     <MauiNet11PackageVersion>11.0.10</MauiNet11PackageVersion>
     <ReactiveUIPackageVersion>28.1.0</ReactiveUIPackageVersion>
-    <RoslynAnalysersVersion>5.3.0</RoslynAnalysersVersion>
+    <RoslynAnalysersVersion>5.3.1</RoslynAnalysersVersion>
     <PrimitivesVersion>10.4.0</PrimitivesVersion>
     <Net10BuildToolsVersion>18.0.2</Net10BuildToolsVersion>
     <Net11BuildToolsVersion>18.12.2</Net11BuildToolsVersion>
